@@ -1,7 +1,7 @@
 // Projeto Noiva: modo offline e atualizações.
 // A cada publicação, aumente VERSION (aqui e em APP_VERSION no index.html).
 // Com isso o iPhone detecta a versão nova, guarda tudo e o app mostra a faixa "Nova versão disponível".
-const VERSION = '2026-11-19.1';
+const VERSION = '2026-11-26.1';
 const CACHE = 'pn-' + VERSION;
 const FILES = ['./', './index.html', './manifest.webmanifest', './fonts/fonts.css',
   './fonts/f0.woff2', './fonts/f1.woff2', './fonts/f2.woff2', './fonts/f3.woff2',
