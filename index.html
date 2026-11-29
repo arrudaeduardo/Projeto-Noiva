@@ -185,6 +185,9 @@ details.gd summary{font-weight:700;cursor:pointer;font-size:14px}
 #ctimer svg.anim{width:min(72vw,280px);background:var(--card);border-radius:16px;box-shadow:var(--shadow)}
 #ctimer .cbtns{width:100%;max-width:460px;display:flex;gap:10px;margin-top:auto}
 #ctimer .cbtns .btn{flex:1}
+#ctimer .cmode{width:100%;max-width:460px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;font-size:12.5px;color:var(--mut)}
+#ctimer .cmode button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:5px 11px;font-size:12.5px;font-weight:600}
+#ctimer .cmode button.on{border-color:var(--acc);background:var(--accbg);color:var(--acc)}
 @supports(-webkit-touch-callout:none){input,textarea,select{font-size:16px}}
 #app{padding-top:calc(16px + env(safe-area-inset-top))}
 html{-webkit-tap-highlight-color:transparent}
@@ -460,7 +463,7 @@ function safeRender(){
 }
 document.addEventListener('focusout',()=>setTimeout(()=>{if(needRender){needRender=false;safeRender()}},50));
 
-const APP_VERSION='2026-11-29.5'; // manter igual a VERSION no sw.js
+const APP_VERSION='2026-11-29.6'; // manter igual a VERSION no sw.js
 const SEED={'2026-11-13':{atualizado:'2026-11-15T12:55:36.619Z',energia:3,modo:'descanso'},
  '2026-11-14':{atualizado:'2026-11-15T12:55:23.094Z',cardio:{feito:true,min:30},energia:4,modo:'leve'},
  '2026-11-15':{atualizado:'2026-11-15T13:33:25.784Z',energia:4}};
@@ -734,7 +737,18 @@ function demoHTML(h,small){const s=AN[h];if(!s)return'';
 
 
 // app: o iPhone congela o app quando ela sai dele; o timer pausa sozinho e espera ela tocar em Continuar
-function ctAutoPause(){if(!CT.st||CT.paused||CT.idx>=CT.st.length)return;CT.remain=Math.max(0,CT.end-Date.now());CT.paused=true;CT.autoPaused=true;ctDraw()}
+function ctModoSalvo(){try{return localStorage.getItem('pn_ctmodo')==='seguir'?'seguir':'pausar'}catch(_){return'pausar'}}
+// modo "Seguir contando": calcula pelo relógio onde ela deveria estar, sem tocar os bipes que ficaram para trás
+function ctCatchUp(){const now=Date.now();let i=CT.idx,end=CT.end;
+  while(i<CT.st.length&&now>=end){i++;if(i<CT.st.length)end+=CT.st[i].d*1000}
+  CT.idx=i;CT.lastTick=-1;
+  if(i>=CT.st.length){ctDone();return}
+  CT.end=end;CT.caught=true;ctDraw()}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!CT.st)return;
+  try{CT.ac&&CT.ac.state==='suspended'&&CT.ac.resume()}catch(_){}
+  try{if(navigator.wakeLock&&CT.idx<CT.st.length)navigator.wakeLock.request('screen').then(l=>{CT.wl=l}).catch(()=>{})}catch(_){}
+  ctTick()});
+function ctAutoPause(){if(!CT.st||CT.paused||CT.idx>=CT.st.length||CT.modo==='seguir')return;CT.remain=Math.max(0,CT.end-Date.now());CT.paused=true;CT.autoPaused=true;ctDraw()}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')ctAutoPause()});
 window.addEventListener('pagehide',ctAutoPause);
 
@@ -789,7 +803,7 @@ function ctSteps(fid){
 function ctOpen(fid){
   try{const AC=window.AudioContext||window.webkitAudioContext;if(!CT.ac&&AC)CT.ac=new AC();if(CT.ac&&CT.ac.state==='suspended')CT.ac.resume()}catch(_){}
   try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>{CT.wl=l}).catch(()=>{})}catch(_){}
-  CT.fid=fid;CT.st=ctSteps(fid);CT.paused=false;CT.lastTick=-1;
+  CT.fid=fid;CT.st=ctSteps(fid);CT.paused=false;CT.lastTick=-1;CT.autoPaused=false;CT.caught=false;CT.modo=ctModoSalvo();
   let el=document.getElementById('ctimer');if(!el){el=document.createElement('div');el.id='ctimer';document.body.appendChild(el)}
   document.body.style.overflow='hidden';
   ctGo(0);
@@ -802,7 +816,7 @@ function ctClose(){
   document.body.style.overflow='';
 }
 function ctGo(i){
-  CT.idx=i;CT.lastTick=-1;
+  CT.idx=i;CT.lastTick=-1;CT.caught=false;
   if(i>=CT.st.length){ctDone();return}
   const s=CT.st[i];CT.end=Date.now()+s.d*1000;CT.paused=false;
   ctSound(s.k==='work'?'work':s.k==='rest'?'rest':'tick');
@@ -829,13 +843,15 @@ function ctDraw(){
   <div class="cbar"><i id="ctbar" style="background:${col};width:0"></i></div>
   <div class="cname">${nm}</div>
   <svg data-anim="${s.n.h}" viewBox="0 0 200 140" class="anim" role="img" aria-label="Animação do exercício"></svg>
-  <div class="cnext">${CT.paused&&CT.autoPaused?'<b>Pausado porque você saiu do app.</b> Toque em Continuar quando estiver pronta.':next}</div>
+  <div class="cnext">${CT.paused&&CT.autoPaused?'<b>Pausado porque você saiu do app.</b> Toque em Continuar quando estiver pronta.':CT.caught?`<b>O tempo continuou contando.</b> Agora: rodada ${s.r}, exercício ${s.i+1}.`:next}</div>
+  <div class="cmode">Ao sair do app: <button data-ct="m_pausar" class="${CT.modo!=='seguir'?'on':''}">Pausar</button><button data-ct="m_seguir" class="${CT.modo==='seguir'?'on':''}">Seguir contando</button></div>
   <div class="cbtns"><button class="btn sec" data-ct="pause">${CT.paused?'Continuar':'Pausar'}</button><button class="btn sec" data-ct="skip">Pular</button></div>`;
   ctTick(true);
 }
 function ctTick(force){
   if(!CT.st||CT.idx>=CT.st.length)return;
   const s=CT.st[CT.idx],now=Date.now(),msLeft=CT.paused?CT.remain:CT.end-now;
+  if(!CT.paused&&msLeft<=-2000){ctCatchUp();return}
   if(!CT.paused&&msLeft<=0){ctGo(CT.idx+1);return}
   const sec=Math.max(0,Math.ceil(msLeft/1000));
   const n=document.getElementById('ctnum'),b=document.getElementById('ctbar');
@@ -846,6 +862,7 @@ function ctTick(force){
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-ct]');if(!b||!CT.st&&b.dataset.ct!=='close')return;const a=b.dataset.ct;
   if(a==='close'){ctClose();return}
+  if(a==='m_pausar'||a==='m_seguir'){CT.modo=a.slice(2);try{localStorage.setItem('pn_ctmodo',CT.modo)}catch(_){}ctDraw();return}
   if(a==='snd'){CT.snd=!CT.snd;b.textContent=CT.snd?'Som ligado':'Som desligado';return}
   if(a==='skip'){ctGo(CT.idx+1);return}
   if(a==='pause'){

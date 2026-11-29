@@ -12,7 +12,7 @@ https://arrudaeduardo.github.io/Projeto-Noiva/ . Tudo fica em `index.html` (HTML
 3. Teste antes de publicar (Chromium simulando iPhone): abrir, trocar de aba, ficar offline e recarregar, sem erros de JS.
 
 ## Dados da usuária (não quebrar)
-- Ficam no `localStorage` do iPhone: `pn_dias`, `pn_medidas`, `pn_exames`, `pn_lastbackup`, `pn_seeded`.
+- Ficam no `localStorage` do iPhone: `pn_dias`, `pn_medidas`, `pn_exames`, `pn_lastbackup`, `pn_seeded`, `pn_ctmodo` (modo do timer do circuito).
 - Nunca renomeie essas chaves nem mude o formato de forma incompatível. Se precisar mudar, migre os dados antigos no carregamento.
 - O backup (.json com `app:'projeto-noiva'`) precisa continuar restaurável.
 - Não renomeie o repositório: o endereço muda e o app abre vazio no iPhone.
