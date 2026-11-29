@@ -17,6 +17,15 @@ https://arrudaeduardo.github.io/Projeto-Noiva/ . Tudo fica em `index.html` (HTML
 - O backup (.json com `app:'projeto-noiva'`) precisa continuar restaurável.
 - Não renomeie o repositório: o endereço muda e o app abre vazio no iPhone.
 
+## Quando a noiva atualizar o treino no artefato "Projeto Noiva" do Claude
+O app é uma cópia adaptada do artefato (https://claude.ai/artifact/6cpdi1bRJ69yobe3Hmrhrk); o app NÃO lê o artefato.
+1. Compare a versão nova do artefato com a última aplicada (mensagem do último commit de plano diz a data).
+2. Aplique só os trechos que mudaram, cada trecho antigo precisa aparecer uma única vez no `index.html`.
+   Não copie o artefato inteiro: o app tem ajustes próprios (armazenamento local, backup, faixa de versão, iPhone).
+3. Exercício que sair do plano: acrescente o id e o nome na lista "(antigo)" logo abaixo de `const EXNOME=`,
+   senão o histórico de cargas perde o nome e o resumo mensal mostra "undefined".
+4. Confira se ela registrou treinos no banco do artefato (coleção `dias`); esses registros não vão para o app.
+
 ## Como a atualização chega
 O service worker guarda a versão nova e espera. O app mostra a faixa; ao tocar em "Atualizar", ele salva o
 que estiver pendente, troca a versão e recarrega. A checagem acontece ao abrir o app e sempre que ele volta para a tela.
