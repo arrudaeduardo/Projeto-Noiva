@@ -172,6 +172,19 @@ details.gd summary{font-weight:700;cursor:pointer;font-size:14px}
 .pill2{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--restbg);color:var(--rest)}
 .pill2.ok{background:var(--okbg);color:var(--ok)}
 .hist div{padding:6px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+
+#ctimer{position:fixed;inset:0;z-index:100;background:var(--bg);color:var(--ink);overflow:auto;display:flex;flex-direction:column;align-items:center;padding:14px 16px calc(18px + env(safe-area-inset-bottom));gap:10px}
+#ctimer .ctop{width:100%;max-width:460px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;color:var(--mut)}
+#ctimer .ctop button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600}
+#ctimer .cph{font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:6px 16px;border-radius:99px}
+#ctimer .cnum{font-family:Fraunces,serif;font-size:clamp(88px,30vw,150px);font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+#ctimer .cbar{width:100%;max-width:460px;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+#ctimer .cbar i{display:block;height:100%;width:0;border-radius:99px}
+#ctimer .cname{font-size:20px;font-weight:800;text-align:center}
+#ctimer .cnext{font-size:14px;color:var(--mut);text-align:center}
+#ctimer svg.anim{width:min(72vw,280px);background:var(--card);border-radius:16px;box-shadow:var(--shadow)}
+#ctimer .cbtns{width:100%;max-width:460px;display:flex;gap:10px;margin-top:auto}
+#ctimer .cbtns .btn{flex:1}
 @supports(-webkit-touch-callout:none){input,textarea,select{font-size:16px}}
 #app{padding-top:calc(16px + env(safe-area-inset-top))}
 html{-webkit-tap-highlight-color:transparent}
@@ -446,7 +459,7 @@ function safeRender(){
 }
 document.addEventListener('focusout',()=>setTimeout(()=>{if(needRender){needRender=false;safeRender()}},50));
 
-const APP_VERSION='2026-11-29.3'; // manter igual a VERSION no sw.js
+const APP_VERSION='2026-11-29.4'; // manter igual a VERSION no sw.js
 const SEED={'2026-11-13':{atualizado:'2026-11-15T12:55:36.619Z',energia:3,modo:'descanso'},
  '2026-11-14':{atualizado:'2026-11-15T12:55:23.094Z',cardio:{feito:true,min:30},energia:4,modo:'leve'},
  '2026-11-15':{atualizado:'2026-11-15T13:33:25.784Z',energia:4}};
@@ -717,6 +730,97 @@ function demoHTML(h,small){const s=AN[h];if(!s)return'';
   :`<div class="demo"><svg data-anim="${h}" viewBox="0 0 200 140" class="anim" role="img" aria-label="Animação do exercício"></svg>
   <div class="xs mut" style="margin-top:6px">${esc(s.cap)}</div><a class="yt" href="${yt}" target="_blank" rel="noopener">▶ Ver vídeos de execução</a></div>`}
 
+
+/* ================= TIMER DO CIRCUITO ================= */
+const CT={ac:null,snd:true,st:null,idx:0,end:0,paused:false,remain:0,tmr:null,lastTick:-1,wl:null,fid:null};
+function ctBeep(f,d,v,at){try{if(!CT.ac)return;const t=CT.ac.currentTime+(at||0),o=CT.ac.createOscillator(),g=CT.ac.createGain();o.type='sine';o.frequency.value=f;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v||.4,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(CT.ac.destination);o.start(t);o.stop(t+d+.03)}catch(_){}}
+function ctVib(pat){try{navigator.vibrate&&navigator.vibrate(pat)}catch(_){}}
+function ctSound(kind){
+  if(CT.snd){
+    if(kind==='tick')ctBeep(740,.12,.4);
+    else if(kind==='work'){ctBeep(1175,.16,.5);ctBeep(1175,.16,.5,.22);ctBeep(1568,.55,.5,.44)}
+    else if(kind==='rest'){ctBeep(523,.18,.45);ctBeep(392,.35,.45,.24)}
+    else if(kind==='done'){[784,988,1175,1568].forEach((f,i)=>ctBeep(f,.3,.5,i*.16))}
+  }
+  ctVib(kind==='tick'?60:kind==='work'?[200,80,200]:kind==='rest'?[300]:[200,100,200,100,400]);
+}
+function ctSteps(fid){
+  const ex=FICHAS[fid].ex.filter(e=>e.fin),N=ex.length,R=3,st=[{k:'prep',d:5,n:ex[0],r:1,i:0,N,R}];
+  for(let r=1;r<=R;r++)for(let i=0;i<N;i++){
+    st.push({k:'work',d:40,n:ex[i],r,i,N,R});
+    if(!(r===R&&i===N-1)){const ni=(i+1)%N,nr=i+1===N?r+1:r;st.push({k:'rest',d:20,n:ex[ni],r:nr,i:ni,N,R})}
+  }
+  return st;
+}
+function ctOpen(fid){
+  try{const AC=window.AudioContext||window.webkitAudioContext;if(!CT.ac&&AC)CT.ac=new AC();if(CT.ac&&CT.ac.state==='suspended')CT.ac.resume()}catch(_){}
+  try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>{CT.wl=l}).catch(()=>{})}catch(_){}
+  CT.fid=fid;CT.st=ctSteps(fid);CT.paused=false;CT.lastTick=-1;
+  let el=document.getElementById('ctimer');if(!el){el=document.createElement('div');el.id='ctimer';document.body.appendChild(el)}
+  document.body.style.overflow='hidden';
+  ctGo(0);
+  clearInterval(CT.tmr);CT.tmr=setInterval(ctTick,150);
+}
+function ctClose(){
+  clearInterval(CT.tmr);CT.tmr=null;CT.st=null;
+  try{CT.wl&&CT.wl.release()}catch(_){}CT.wl=null;
+  const el=document.getElementById('ctimer');if(el)el.remove();
+  document.body.style.overflow='';
+}
+function ctGo(i){
+  CT.idx=i;CT.lastTick=-1;
+  if(i>=CT.st.length){ctDone();return}
+  const s=CT.st[i];CT.end=Date.now()+s.d*1000;CT.paused=false;
+  ctSound(s.k==='work'?'work':s.k==='rest'?'rest':'tick');
+  ctDraw();
+}
+function ctDone(){
+  clearInterval(CT.tmr);CT.tmr=null;ctSound('done');
+  const el=document.getElementById('ctimer');if(!el)return;
+  el.innerHTML=`<div class="ctop"><span>Circuito final</span><span></span></div>
+  <div style="margin:auto 0;text-align:center"><div style="font-size:56px">🎉</div><div class="cname" style="margin-top:8px">Circuito concluído!</div>
+  <div class="cnext" style="margin-top:6px">3 rodadas feitas. Agora é a esteira.</div></div>
+  <div class="cbtns"><button class="btn" data-ct="close">Fechar</button></div>`;
+}
+function ctDraw(){
+  const el=document.getElementById('ctimer');if(!el||!CT.st)return;
+  const s=CT.st[CT.idx],work=s.k==='work',rest=s.k==='rest';
+  const col=work?'var(--acc)':rest?'var(--cardio)':'var(--mut)',bg=work?'var(--accbg)':rest?'var(--cardiobg)':'var(--line)';
+  const label=work?'Trabalho':rest?'Descanso':'Prepare-se';
+  const next=rest?`Próximo: ${esc(s.n.nome.replace('Circuito: ',''))}`:work?(()=>{const nx=CT.st[CT.idx+1];return nx?(nx.k==='rest'?'Depois: 20 s de descanso':''):'Último exercício!'})():'Comece quando o tempo zerar';
+  const nm=esc(s.n.nome.replace('Circuito: ',''));
+  el.innerHTML=`<div class="ctop"><span>Rodada ${s.r}/${s.R} · Exercício ${s.i+1}/${s.N}</span><span style="display:flex;gap:6px"><button data-ct="snd">${CT.snd?'Som ligado':'Som desligado'}</button><button data-ct="close" aria-label="Sair">Sair</button></span></div>
+  <div class="cph" style="background:${bg};color:${col}">${label}</div>
+  <div class="cnum" id="ctnum" style="color:${col}">${s.d}</div>
+  <div class="cbar"><i id="ctbar" style="background:${col};width:0"></i></div>
+  <div class="cname">${nm}</div>
+  <svg data-anim="${s.n.h}" viewBox="0 0 200 140" class="anim" role="img" aria-label="Animação do exercício"></svg>
+  <div class="cnext">${next}</div>
+  <div class="cbtns"><button class="btn sec" data-ct="pause">${CT.paused?'Continuar':'Pausar'}</button><button class="btn sec" data-ct="skip">Pular</button></div>`;
+  ctTick(true);
+}
+function ctTick(force){
+  if(!CT.st||CT.idx>=CT.st.length)return;
+  const s=CT.st[CT.idx],now=Date.now(),msLeft=CT.paused?CT.remain:CT.end-now;
+  if(!CT.paused&&msLeft<=0){ctGo(CT.idx+1);return}
+  const sec=Math.max(0,Math.ceil(msLeft/1000));
+  const n=document.getElementById('ctnum'),b=document.getElementById('ctbar');
+  if(n&&n.textContent!==String(sec))n.textContent=sec;
+  if(b)b.style.width=(100-msLeft/(s.d*10)).toFixed(1)+'%';
+  if(!CT.paused&&sec<=3&&sec>=1&&sec!==CT.lastTick&&!force){CT.lastTick=sec;ctSound('tick')}
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-ct]');if(!b||!CT.st&&b.dataset.ct!=='close')return;const a=b.dataset.ct;
+  if(a==='close'){ctClose();return}
+  if(a==='snd'){CT.snd=!CT.snd;b.textContent=CT.snd?'Som ligado':'Som desligado';return}
+  if(a==='skip'){ctGo(CT.idx+1);return}
+  if(a==='pause'){
+    if(CT.paused){CT.end=Date.now()+CT.remain;CT.paused=false;b.textContent='Pausar'}
+    else{CT.remain=Math.max(0,CT.end-Date.now());CT.paused=true;b.textContent='Continuar'}
+  }
+});
+
 /* ================= RENDER ================= */
 function render(){
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===view));
@@ -793,7 +897,7 @@ function fichaHTML(fid,k){
   <p class="xs mut" style="margin:6px 0 0">Na maioria das séries termine com 1 a 3 reps na reserva (RIR). Toque ✓ ao concluir cada série.</p>`;
   if(f.roteiro)h+=`<div class="note acc sm" style="margin-top:10px"><b>Roteiro de ${f.tot||50} min</b>${f.roteiro.map(r=>`<div class="row" style="gap:8px;margin-top:4px"><span style="min-width:72px;font-weight:700">${r[0]}</span><span>${esc(r[1])}</span></div>`).join('')}</div>`;
   f.ex.forEach(e=>{
-    if(e.fin1)h+=`<div class="bi">Circuito final · 40 s de trabalho e 20 s de descanso, 3 rodadas, carga leve e ritmo alto</div>`;
+    if(e.fin1)h+=`<div class="bi">Circuito final · 40 s de trabalho e 20 s de descanso, 3 rodadas, carga leve e ritmo alto</div><button class="btn" data-act="circ" data-v="${fid}" style="margin-top:10px">▶ Iniciar timer do circuito</button>`;
     if(e.bi1)h+=`<div class="bi">${e.opt?`Extra, só se sobrar tempo${f.ex.filter(x=>x.bi===e.bi).length>1?' · Biset '+e.bi:''}`:`Biset ${e.bi} · faça uma série de cada, alternando, e só descanse depois do par`}</div>`;
     const rows=ser[e.h]||[];const last=lastSession(e.h,k);const ok=rows.filter(x=>x&&x.ok).length;
     const open=openEx[fid+e.h]!==false;
@@ -986,6 +1090,7 @@ function vGuia(){
 document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(!b)return;view=b.dataset.tab;if(view==='cal')calM=cur.slice(0,7);try{history.replaceState(null,'','#'+view)}catch(_){location.hash=view}render();window.scrollTo(0,0)});
 document.getElementById('app').addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,v=b.dataset.v,k=cur;
+  if(a==='circ'){ctOpen(v);return}
   if(a==='day'){cur=clamp(addDays(cur,+v));render();return}
   if(a==='gotoday'){cur=clamp(todayK());render();return}
   if(a==='week'){cur=clamp(addDays(monday(cur),+v));render();return}
