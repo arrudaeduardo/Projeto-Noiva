@@ -342,9 +342,10 @@ function GRP(a){if(!a)return null;if(a.m==='velocity')return'vel';if(!FORCA(a))r
 function cardioDay(k){const a=act(k),d=D[k]||{};return(!!a&&(a.m==='velocity'||a.m==='esteira'))||!!(d.cardio&&d.cardio.feito)}
 function actLabel(a){if(!a)return'';if(a.m==='academia')return SUBN.academia[a.s]+' + esteira';if(a.m==='tonus')return'Tônus '+SUBN.tonus[a.s];return{velocity:'Velocity',esteira:'Só esteira',descanso:'Descanso'}[a.m]}
 function weekInfo(mon){
-  const t=todayK(),sl={};let forca=0,cardio=0,cmin=0,rest=0,vel=0,ref=0,ag=[],en=[],supSeq=false,infSeq=false,prevG=null;
+  const t=todayK(),sl={};let kcal=0,forca=0,cardio=0,cmin=0,rest=0,vel=0,ref=0,ag=[],en=[],supSeq=false,infSeq=false,prevG=null;
   for(let i=0;i<7;i++){const k=addDays(mon,i);if(k<START||k>WED){prevG=null;continue}
     const a=act(k),d=D[k]||{};
+    {const kc=a?kcalDia(k):null;if(kc)kcal+=kc.mid}
     if(FORCA(a)){forca++;let slot=null;
       if(a.m==='academia'){slot={ultimate:'ultimate',lower:'lower',gluteos:'gluteos',upperA:'upper2'}[a.s];if(slot==='ultimate'&&sl.ultimate)slot='upper2'}
       else{slot=a.s==='full'?(['upper2','lower','gluteos'].find(x=>!sl[x])||null):{lower:'lower',gluteos:'gluteos',upper:'upper2'}[a.s]}
@@ -357,7 +358,7 @@ function weekInfo(mon){
     prevG=g;
     if(d.ref)ref+=Object.keys(d.ref).length;if(d.agua)ag.push(d.agua);if(d.energia)en.push(d.energia);
   }
-  return{sl,forca,cardio,cmin,rest,vel,ref,ag:ag.length?ag.reduce((a,b)=>a+b,0)/ag.length:null,en:en.length?en.reduce((a,b)=>a+b,0)/en.length:null,supSeq,infSeq};
+  return{sl,kcal,forca,cardio,cmin,rest,vel,ref,ag:ag.length?ag.reduce((a,b)=>a+b,0)/ag.length:null,en:en.length?en.reduce((a,b)=>a+b,0)/en.length:null,supSeq,infSeq};
 }
 function sugestao(k){
   const mon=monday(k),w=weekInfo(mon),gy=GRP(act(addDays(k,-1)));
@@ -459,7 +460,7 @@ function safeRender(){
 }
 document.addEventListener('focusout',()=>setTimeout(()=>{if(needRender){needRender=false;safeRender()}},50));
 
-const APP_VERSION='2026-11-29.4'; // manter igual a VERSION no sw.js
+const APP_VERSION='2026-11-29.5'; // manter igual a VERSION no sw.js
 const SEED={'2026-11-13':{atualizado:'2026-11-15T12:55:36.619Z',energia:3,modo:'descanso'},
  '2026-11-14':{atualizado:'2026-11-15T12:55:23.094Z',cardio:{feito:true,min:30},energia:4,modo:'leve'},
  '2026-11-15':{atualizado:'2026-11-15T13:33:25.784Z',energia:4}};
@@ -731,6 +732,38 @@ function demoHTML(h,small){const s=AN[h];if(!s)return'';
   <div class="xs mut" style="margin-top:6px">${esc(s.cap)}</div><a class="yt" href="${yt}" target="_blank" rel="noopener">▶ Ver vídeos de execução</a></div>`}
 
 
+
+// app: o iPhone congela o app quando ela sai dele; o timer pausa sozinho e espera ela tocar em Continuar
+function ctAutoPause(){if(!CT.st||CT.paused||CT.idx>=CT.st.length)return;CT.remain=Math.max(0,CT.end-Date.now());CT.paused=true;CT.autoPaused=true;ctDraw()}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')ctAutoPause()});
+window.addEventListener('pagehide',ctAutoPause);
+
+/* ================= GASTO CALÓRICO ESTIMADO ================= */
+// MET [baixo, médio, alto] (Compêndio de Atividades Físicas, valores arredondados e ajustados ao ritmo dos treinos)
+const KC={musc:[3.5,5,6],circ:[5,6,8],est:[4.5,5.5,7],tonus:[3.5,5,6],vel:[6,7.5,9]};
+const MUSC_MIN={ultimate:30,lower:29,upperA:31,gluteos:26};
+function kgAtual(){const ps=pesos();return ps.length?ps[ps.length-1][1]:null} // app: sem peso fixo no código público
+function kcalDia(k){
+  const a=act(k);if(!a||a.m==='descanso')return null;
+  const kg=kgAtual();if(!kg)return null;
+  const d=D[k]||{},c=d.cardio,parts=[];
+  const add=(nome,min,m)=>parts.push({nome,min,v:m.map(x=>Math.max(0,x-1)*kg*min/60)});
+  if(a.m==='academia'){add('Musculação',MUSC_MIN[a.s]||30,KC.musc);add('Circuito final',8,KC.circ);add('Esteira',(c&&c.feito&&+c.min)||20,KC.est)}
+  else if(a.m==='tonus')add('Aula na Tônus',50,KC.tonus);
+  else if(a.m==='velocity')add('Velocity',45,KC.vel);
+  else if(a.m==='esteira')add('Esteira',(c&&c.feito&&+c.min)||35,KC.est);
+  if(!parts.length)return null;
+  const t=[0,1,2].map(i=>parts.reduce((x,p)=>x+p.v[i],0));
+  return{parts,lo:t[0],mid:t[1],hi:t[2],kg};
+}
+function kcalHTML(kc){
+  const r=x=>Math.round(x/10)*10;
+  return`<div class="card"><div class="lbl">Gasto calórico estimado</div>
+  <div class="row between" style="align-items:flex-end"><div><span style="font-family:Fraunces,serif;font-size:34px;font-weight:600">≈ ${r(kc.mid)}</span> <span class="sm mut">kcal</span></div><span class="sm mut">faixa ${r(kc.lo)} a ${r(kc.hi)}</span></div>
+  ${kc.parts.map(p=>`<div class="row between sm" style="margin-top:6px"><span>${p.nome} · ${p.min} min</span><span class="mut">≈ ${r(p.v[1])} kcal</span></div>`).join('')}
+  <p class="xs mut" style="margin:10px 0 0">Calorias extras, além do que você gastaria em repouso no mesmo tempo. O cálculo usa seu peso mais recente (${fmtN(kc.kg)} kg) e valores de MET do Compêndio de Atividades Físicas. Na Tônus e no Velocity, a duração é assumida (50 e 45 min). Um erro de 25% ou mais é normal. Não compense com comida; qualquer ajuste do plano é com a Bruna.</p></div>`;
+}
+
 /* ================= TIMER DO CIRCUITO ================= */
 const CT={ac:null,snd:true,st:null,idx:0,end:0,paused:false,remain:0,tmr:null,lastTick:-1,wl:null,fid:null};
 function ctBeep(f,d,v,at){try{if(!CT.ac)return;const t=CT.ac.currentTime+(at||0),o=CT.ac.createOscillator(),g=CT.ac.createGain();o.type='sine';o.frequency.value=f;
@@ -796,7 +829,7 @@ function ctDraw(){
   <div class="cbar"><i id="ctbar" style="background:${col};width:0"></i></div>
   <div class="cname">${nm}</div>
   <svg data-anim="${s.n.h}" viewBox="0 0 200 140" class="anim" role="img" aria-label="Animação do exercício"></svg>
-  <div class="cnext">${next}</div>
+  <div class="cnext">${CT.paused&&CT.autoPaused?'<b>Pausado porque você saiu do app.</b> Toque em Continuar quando estiver pronta.':next}</div>
   <div class="cbtns"><button class="btn sec" data-ct="pause">${CT.paused?'Continuar':'Pausar'}</button><button class="btn sec" data-ct="skip">Pular</button></div>`;
   ctTick(true);
 }
@@ -816,7 +849,7 @@ document.addEventListener('click',e=>{
   if(a==='snd'){CT.snd=!CT.snd;b.textContent=CT.snd?'Som ligado':'Som desligado';return}
   if(a==='skip'){ctGo(CT.idx+1);return}
   if(a==='pause'){
-    if(CT.paused){CT.end=Date.now()+CT.remain;CT.paused=false;b.textContent='Pausar'}
+    if(CT.paused){CT.end=Date.now()+CT.remain;CT.paused=false;b.textContent='Pausar';try{CT.ac&&CT.ac.state==='suspended'&&CT.ac.resume()}catch(_){}if(CT.autoPaused){CT.autoPaused=false;ctDraw()}}
     else{CT.remain=Math.max(0,CT.end-Date.now());CT.paused=true;b.textContent='Continuar'}
   }
 });
@@ -881,6 +914,7 @@ function vHoje(){
     <p class="xs mut" style="margin:8px 0 0">${ac?'Depois da musculação: em 2 treinos por semana, intervalada (2 min leve, 5 blocos de 1 min forte + 2 min leve, 1 min para desacelerar). Nos demais, esforço moderado (5–6 de 10). Sem se apoiar nas barras.':'30 a 40 min, esforço moderado (5–6 de 10), sem se apoiar. Se ontem foi perna ou Velocity, use menos inclinação.'}</p>
     ${c.feito?`<div class="row" style="margin-top:10px"><input data-in="cmin" inputmode="numeric" placeholder="${ac?cm:35}" value="${c.min??''}" style="width:90px;text-align:center"><span class="sm mut">minutos</span></div>`:''}</div>`;
   }
+  {const kc=kcalDia(k);if(kc)h+=kcalHTML(kc);else if(a&&a.m!=='descanso'&&!kgAtual())h+=`<div class="card"><div class="lbl">Gasto calórico estimado</div><p class="sm" style="margin:0">Registre seu peso em <b>Progresso › Medidas</b> para ver a estimativa de calorias do treino.</p></div>`}
   h+=`<div class="card"><div class="lbl">Como você se sentiu?</div>
   <div class="chips">${ENERGIA.map((l,i)=>`<button class="chip ${d.energia===i+1?'on':''}" data-act="energia" data-v="${i+1}">${l}</button>`).join('')}</div>
   <div style="margin-top:12px"><button class="toggle ${d.dor?'on':''}" data-act="dor"><span class="sw"></span>Senti dor ou desconforto</button></div>
@@ -930,7 +964,8 @@ function vSemana(){
   <button class="iconbtn" data-act="week" data-v="7" ${addDays(mon,7)>WED?'disabled style="opacity:.3"':''}>›</button></div>
   <div class="stats" style="margin:12px 0">
    <div class="stat"><b>${ws.forca}<span style="font-size:16px" class="mut">/4</span></b><span>treinos de força</span></div>
-   <div class="stat"><b>${ws.cardio}</b><span>dias de cardio${ws.cmin?' · '+ws.cmin+' min de esteira':''}${ws.vel?' · '+ws.vel+' Velocity':''}</span></div></div>
+   <div class="stat"><b>${ws.cardio}</b><span>dias de cardio${ws.cmin?' · '+ws.cmin+' min de esteira':''}${ws.vel?' · '+ws.vel+' Velocity':''}</span></div>
+   <div class="stat" style="grid-column:1/-1"><b>${ws.kcal?'≈ '+(Math.round(ws.kcal/10)*10):'–'}</b><span>kcal estimadas em treinos</span></div></div>
   <div class="card" style="margin-top:0"><div class="slots">${SLOTS.map(([x,l])=>`<div class="slot ${ws.sl[x]?'on':''}"><span class="dot">${ws.sl[x]?'✓':''}</span><span>${l}${ws.sl[x]?` <small>${DOWS[parse(ws.sl[x]).getDay()]}</small>`:''}</span></div>`).join('')}<div class="slot ${ws.rest?'on':''}"><span class="dot">${ws.rest?'✓':''}</span><span>Pelo menos 1 dia de descanso</span></div></div></div>`;
   if(ws.supSeq)h+=`<div class="note warn sm">Superiores em dias seguidos nesta semana.</div>`;
   if(ws.infSeq)h+=`<div class="note warn sm">Pernas/glúteos em dias seguidos ou logo depois do Velocity.</div>`;
@@ -1065,6 +1100,7 @@ function vGuia(){
   <div class="card"><h3>Objetivo</h3><p style="margin:6px 0 0">Definição muscular com preservação e construção de massa magra. Prioridade estética: costas, ombros e braços para o vestido tomara que caia; manter glúteos, pernas e core fortes.</p></div>
   <div class="card"><h3>Semana flexível</h3><ul class="g">
   <li><b>Força: 4 treinos por semana</b>, cobrindo Upper Ultimate (academia), pernas, glúteos + core e 1 superior extra. Vale aula da Tônus ou a ficha equivalente na academia. Full body conta como uma delas.</li>
+  <li><b>Gasto calórico:</b> a tela Hoje mostra uma estimativa por treino (calorias extras, além do repouso), com faixa de erro. Ela usa seu peso mais recente registrado em Medidas e serve de referência, não de meta para comer de volta.</li>
   <li><b>Dias de academia:</b> 26 a 31 min de musculação + circuito final de 8 min + 20 min de esteira (≈1 hora).</li>
   <li><b>Dias de Tônus:</b> sem esteira.</li>
   <li><b>Velocity:</b> já é o cardio do dia, sem esteira. Evite pernas ou glúteos no dia seguinte.</li>
