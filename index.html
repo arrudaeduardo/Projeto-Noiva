@@ -444,7 +444,7 @@ function safeRender(){
 }
 document.addEventListener('focusout',()=>setTimeout(()=>{if(needRender){needRender=false;safeRender()}},50));
 
-const APP_VERSION='2026-11-29.1'; // manter igual a VERSION no sw.js
+const APP_VERSION='2026-11-29.2'; // manter igual a VERSION no sw.js
 const SEED={'2026-11-13':{atualizado:'2026-11-15T12:55:36.619Z',energia:3,modo:'descanso'},
  '2026-11-14':{atualizado:'2026-11-15T12:55:23.094Z',cardio:{feito:true,min:30},energia:4,modo:'leve'},
  '2026-11-15':{atualizado:'2026-11-15T13:33:25.784Z',energia:4}};
@@ -778,7 +778,7 @@ function fichaHTML(fid,k){
     for(let i=0;i<e.s;i++){const r=rows[i]||{};const ph=(last&&last.sets[i])||{};
       h+=`<div class="set ${r.ok?'ok':''}"><span class="n">${i+1}</span>
       <input data-in="kg" data-h="${e.h}" data-i="${i}" inputmode="decimal" placeholder="${e.nokg?'-':ph.kg!=null?fmtN(ph.kg):'kg'}" value="${fmtN(r.kg)}" ${e.nokg?'disabled':''} aria-label="carga série ${i+1}"><span class="u">kg</span>
-      <input data-in="reps" data-h="${e.h}" data-i="${i}" inputmode="numeric" placeholder="${ph.reps!=null?ph.reps:lowRep(e.r)}" value="${r.reps??''}" aria-label="repetições série ${i+1}"><span class="u">reps</span>
+      <input data-in="reps" data-h="${e.h}" data-i="${i}" inputmode="numeric" placeholder="${ph.reps!=null?ph.reps:e.fin?'':lowRep(e.r)}" value="${r.reps??''}" aria-label="repetições série ${i+1}"><span class="u">reps</span>
       <button class="chk" data-act="setok" data-h="${e.h}" data-i="${i}" aria-label="concluir série">✓</button></div>`}
     h+=`</div></details>`;
   });
