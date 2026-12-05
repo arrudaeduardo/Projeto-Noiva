@@ -209,18 +209,18 @@ html{-webkit-tap-highlight-color:transparent}
 /* ================= DADOS DO PLANO (da planilha) ================= */
 const START='2026-11-13', WED='2027-11-13';
 const FICHAS={
-  ultimate:{nome:'Upper Ultimate (academia)',vol:'17 séries + circuito',dur:'30 min + circuito + 20 min de esteira',tot:58,
-    uso:'Treino de cerca de 58 min: 30 min de musculação, circuito final de 8 min e 20 min de esteira. Ritmo alto: descanso curto, descida de 3 segundos nos exercícios principais e série descendente na última série da elevação lateral (retire cerca de 30% da carga e continue até a falência técnica). Academia cheia? A puxada pode ir para o fim, se estiver ocupada. Se não puder ir, faça a aula Upper da Tônus em outro dia, evitando superiores em dias seguidos.',
-    roteiro:[['0–2 min','1 série leve de aquecimento na puxada'],['2–10 min','Puxada alta: 4 séries, descanso de 60 s'],['10–19 min','Biset (halteres): remada apoiada no banco + tríceps francês sentada (4 voltas; na 4ª, só remada)'],['19–25 min','Remada baixa: 3 séries, descanso de 60 s'],['25–30 min','Elevação lateral: 3 séries, descanso de 45 s; última com série descendente'],['30–38 min','Circuito final com halteres leves: desenvolvimento sentada, tríceps testa e rosca martelo (40 s de trabalho, 20 s de descanso, 3 rodadas)'],['38–58 min','Esteira (20 min): em 2 treinos por semana, intervalada (2 min leve, 5 blocos de 1 min forte + 2 min leve, 1 min para desacelerar); nos demais, esforço moderado']],
+  ultimate:{nome:'Upper Ultimate (academia)',vol:'18 séries + circuito',dur:'31 min + circuito + 20 min de esteira',tot:59,
+    uso:'Treino de cerca de 59 min: 31 min de musculação, circuito final de 8 min e 20 min de esteira. Foco em costas e braços, com descanso curto e descida de 3 segundos nos exercícios principais. Academia cheia? A puxada pode ir para o fim, se estiver ocupada. Se não puder ir, faça a aula Upper da Tônus em outro dia, evitando superiores em dias seguidos.',
+    roteiro:[['0–2 min','1 série leve de aquecimento na puxada'],['2–10 min','Puxada alta: 4 séries, descanso de 60 s'],['10–17 min','Remada com halteres, peito apoiado no banco inclinado: 4 séries, descanso de 60 s'],['17–23 min','Remada baixa: 4 séries, descanso de 60 s'],['23–27 min','Face pull: 3 séries, descanso de 45 s'],['27–31 min','Rosca alternada com halteres: 3 séries, descanso de 45 s'],['31–39 min','Circuito final com halteres leves: rosca martelo, crucifixo invertido e tríceps francês (40 s de trabalho, 20 s de descanso, 3 rodadas)'],['39–59 min','Esteira (20 min): em 2 treinos por semana, intervalada (2 min leve, 5 blocos de 1 min forte + 2 min leve, 1 min para desacelerar); nos demais, esforço moderado']],
     ex:[
     {h:'puxada',nome:'Puxada alta frontal',s:4,r:'8–12',d:'60 s',t:'Puxar em direção à parte alta do peito; descida de 3 segundos. Antes, faça 1 série leve de aquecimento.',rir:'1–2'},
-    {h:'remada_banco',nome:'Remada com halteres, peito apoiado no banco inclinado',s:4,r:'8–12',d:'0 s (siga para o tríceps francês)',t:'Banco inclinado a cerca de 45 graus, peito apoiado e coluna neutra. Puxe os cotovelos para trás, sem impulso, e volte em 3 segundos. Na 4ª volta, faça só a remada.',rir:'1–2',bi:'A',bi1:1},
-    {h:'triceps_frances',nome:'Tríceps francês com halter',s:3,r:'10–15',d:'60 s após o par',t:'Sentada no mesmo banco, com as costas apoiadas no encosto. Um halter nas duas mãos acima da cabeça, cotovelos apontando para cima e parados; desça o halter atrás da cabeça e estenda.',rir:'0–2',bi:'A'},
-    {h:'remada_baixa',nome:'Remada baixa',s:3,r:'8–12',d:'60 s',t:'Tronco estável e retorno controlado.',rir:'1–2'},
-    {h:'elev_lateral',nome:'Elevação lateral',s:3,r:'12–15',d:'45 s',t:'Subir até altura confortável, sem balanço. Na última série, faça série descendente: retire cerca de 30% da carga e continue até a falência técnica.',rir:'0–2'},
-    {h:'desenvolvimento',nome:'Circuito: desenvolvimento com halteres sentada',s:3,r:'40 s',d:'20 s',t:'Carga leve, sentada com as costas no encosto, abdômen firme e sem arquear a lombar.',rir:'0–2',fin:1,fin1:1},
-    {h:'triceps_testa',nome:'Circuito: tríceps testa',s:3,r:'40 s',d:'20 s',t:'Deitada no banco, cotovelos parados apontando para cima; só o antebraço desce em direção à testa.',rir:'0–2',fin:1},
-    {h:'rosca_martelo_c',nome:'Circuito: rosca martelo',s:3,r:'40 s',d:'20 s',t:'Carga leve, punhos neutros e sem balançar o tronco.',rir:'0–2',fin:1}]},
+    {h:'remada_banco',nome:'Remada com halteres, peito apoiado no banco inclinado',s:4,r:'8–12',d:'60 s',t:'Banco inclinado a cerca de 45 graus, peito apoiado e coluna neutra. Puxe os cotovelos para trás, sem impulso, e volte em 3 segundos.',rir:'1–2'},
+    {h:'remada_baixa',nome:'Remada baixa',s:4,r:'8–12',d:'60 s',t:'Tronco estável e retorno controlado.',rir:'1–2'},
+    {h:'face_pull',nome:'Face pull',s:3,r:'12–15',d:'45 s',t:'Puxe a corda em direção ao rosto, com cotovelos altos, e aperte as escápulas.',rir:'1–2'},
+    {h:'rosca_biceps',nome:'Rosca alternada com halteres',s:3,r:'10–12',d:'45 s',t:'Palmas para cima, cotovelos parados e tronco firme, sem balançar. Na última série, vá até perto da falha.',rir:'0–2'},
+    {h:'rosca_martelo_c',nome:'Circuito: rosca martelo',s:3,r:'40 s',d:'20 s',t:'Carga leve, punhos neutros e sem balançar o tronco.',rir:'0–2',fin:1,fin1:1},
+    {h:'crucifixo_inv',nome:'Circuito: crucifixo invertido (máquina ou halteres)',s:3,r:'40 s',d:'20 s',t:'Carga leve; abra os braços na altura dos ombros, sem encolhê-los, e aperte as escápulas. Na máquina, peito apoiado no encosto.',rir:'0–2',fin:1},
+    {h:'triceps_frances_c',nome:'Circuito: tríceps francês',s:3,r:'40 s',d:'20 s',t:'Sentada com as costas apoiadas, um halter leve nas duas mãos; cotovelos parados apontando para cima.',rir:'0–2',fin:1}]},
   lower:{nome:'Plano B Lower',vol:'14 séries + circuito',dur:'29 min + circuito + 20 min de esteira',tot:57,
     uso:'Substitui a aula Lower. Treino de cerca de 57 min: 29 min de musculação em séries seguidas, circuito final de 8 min e 20 min de esteira. Foco nos exercícios principais, com descida de 3 segundos, e série descendente na última série da extensora. Máquina ocupada? Pule para o próximo exercício e volte depois. Se as pernas estiverem muito cansadas, reduza a inclinação da esteira ou corte 1 série de cada exercício.',
     roteiro:[['0–2 min','1 série leve de aquecimento no leg press'],['2–10 min','Leg press: 4 séries, descanso de 75 s'],['10–18 min','Mesa flexora: 4 séries, descanso de 75 s'],['18–24 min','Hip thrust: 3 séries, descanso de 60 s'],['24–29 min','Cadeira extensora: 3 séries, descanso de 45 s; última com série descendente'],['29–37 min','Circuito final: afundo alternado, agachamento sumô e elevação de panturrilha (40 s de trabalho, 20 s de descanso, 3 rodadas)'],['37–57 min','Esteira (20 min): em 2 treinos por semana, intervalada (2 min leve, 5 blocos de 1 min forte + 2 min leve, 1 min para desacelerar); nos demais, esforço moderado']],
@@ -232,18 +232,17 @@ const FICHAS={
     {h:'afundo',nome:'Circuito: afundo alternado com halteres',s:3,r:'40 s',d:'20 s',t:'Passo atrás, tronco reto e joelho da frente alinhado ao pé. Alterne as pernas.',rir:'0–2',fin:1,fin1:1},
     {h:'sumo',nome:'Circuito: agachamento sumô com halter',s:3,r:'40 s',d:'20 s',t:'Pés bem abertos, pontas para fora, halter junto ao peito e descida controlada.',rir:'0–2',fin:1},
     {h:'panturrilha',nome:'Circuito: elevação de panturrilha',s:3,r:'40 s',d:'20 s',t:'Halteres leves nas mãos, suba o mais alto possível e pause 1 s no topo.',rir:'0–2',fin:1}]},
-  upperA:{nome:'Plano B Upper A',vol:'18 séries + circuito',dur:'31 min + circuito + 20 min de esteira',tot:59,
-    uso:'Substitui a aula Upper. Treino de cerca de 59 min: 31 min de musculação em séries seguidas, circuito final de 8 min e 20 min de esteira. Descanso curto, descida de 3 segundos nos principais e série descendente na última série da elevação lateral. Máquina ocupada? Pule para o próximo exercício e volte depois. A quinta continua sendo Upper Ultimate, então mantenha esforço controlado.',
-    roteiro:[['0–2 min','1 série leve de aquecimento na puxada'],['2–10 min','Puxada alta: 4 séries, descanso de 60 s'],['10–17 min','Supino máquina ou halteres: 4 séries, descanso de 60 s'],['17–24 min','Remada baixa: 4 séries, descanso de 60 s'],['24–29 min','Elevação lateral: 3 séries, descanso de 45 s; última com série descendente'],['29–33 min','Face pull: 3 séries, descanso de 45 s'],['33–41 min','Circuito final: desenvolvimento sentada, tríceps testa e rosca direta (40 s de trabalho, 20 s de descanso, 3 rodadas)'],['41–59 min','Esteira (20 min): em 2 treinos por semana, intervalada (2 min leve, 5 blocos de 1 min forte + 2 min leve, 1 min para desacelerar); nos demais, esforço moderado']],
+  upperA:{nome:'Plano B Upper A',vol:'15 séries + circuito',dur:'27 min + circuito + 20 min de esteira',tot:55,
+    uso:'Substitui a aula Upper. Treino de cerca de 55 min: 27 min de musculação em séries seguidas, circuito final de 8 min e 20 min de esteira. Foco em peito, ombros e tríceps, com descanso curto, descida de 3 segundos nos principais e série descendente na última série da elevação lateral. Máquina ocupada? Pule para o próximo exercício e volte depois. A quinta continua sendo Upper Ultimate, então mantenha esforço controlado.',
+    roteiro:[['0–2 min','1 série leve de aquecimento no supino'],['2–9 min','Supino máquina ou halteres: 4 séries, descanso de 60 s'],['9–16 min','Supino inclinado com halteres: 4 séries, descanso de 60 s'],['16–23 min','Desenvolvimento com halteres sentada: 4 séries, descanso de 60 s'],['23–27 min','Elevação lateral: 3 séries, descanso de 45 s; última com série descendente'],['27–35 min','Circuito final: flexão inclinada, tríceps coice e tríceps testa (40 s de trabalho, 20 s de descanso, 3 rodadas)'],['35–55 min','Esteira (20 min): em 2 treinos por semana, intervalada (2 min leve, 5 blocos de 1 min forte + 2 min leve, 1 min para desacelerar); nos demais, esforço moderado']],
     ex:[
-    {h:'puxada',nome:'Puxada alta',s:4,r:'8–12',d:'60 s',t:'Costas; não puxar atrás da nuca; descida de 3 segundos. Antes, faça 1 série leve de aquecimento.',rir:'1–2'},
-    {h:'supino',nome:'Supino máquina ou halteres',s:4,r:'8–12',d:'60 s',t:'Peito e equilíbrio da cintura escapular.',rir:'1–2'},
-    {h:'remada_baixa',nome:'Remada baixa',s:4,r:'8–12',d:'60 s',t:'Tronco estável e retorno controlado.',rir:'1–2'},
+    {h:'supino',nome:'Supino máquina ou halteres',s:4,r:'8–12',d:'60 s',t:'Peito e equilíbrio da cintura escapular. Antes, faça 1 série leve de aquecimento.',rir:'1–2'},
+    {h:'supino_inc',nome:'Supino inclinado com halteres',s:4,r:'8–12',d:'60 s',t:'Banco a cerca de 30 graus. Desça os halteres até a altura do peito em 3 segundos e empurre para cima. Costas e glúteos apoiados, sem arquear a lombar.',rir:'1–2'},
+    {h:'desenvolvimento',nome:'Desenvolvimento com halteres sentada',s:4,r:'8–12',d:'60 s',t:'Sentada com as costas no encosto, abdômen firme e sem arquear a lombar; desça com controle em 3 segundos.',rir:'1–2'},
     {h:'elev_lateral',nome:'Elevação lateral',s:3,r:'12–15',d:'45 s',t:'Deltoide lateral, sem balanço. Na última série, faça série descendente: retire cerca de 30% da carga e continue até a falência técnica.',rir:'0–2'},
-    {h:'face_pull',nome:'Face pull',s:3,r:'12–15',d:'45 s',t:'Puxe a corda em direção ao rosto, com cotovelos altos, e aperte as escápulas.',rir:'1–2'},
-    {h:'desenvolvimento',nome:'Circuito: desenvolvimento com halteres sentada',s:3,r:'40 s',d:'20 s',t:'Carga leve, sentada com as costas no encosto, abdômen firme e sem arquear a lombar.',rir:'0–2',fin:1,fin1:1},
-    {h:'triceps_testa',nome:'Circuito: tríceps testa',s:3,r:'40 s',d:'20 s',t:'Deitada no banco, cotovelos parados apontando para cima; só o antebraço desce em direção à testa.',rir:'0–2',fin:1},
-    {h:'rosca_biceps_c',nome:'Circuito: rosca direta com halteres',s:3,r:'40 s',d:'20 s',t:'Carga leve, palmas para cima e cotovelos parados.',rir:'0–2',fin:1}]},
+    {h:'flexao_inclinada',nome:'Circuito: flexão inclinada (mãos no banco)',s:3,r:'40 s',d:'20 s',t:'Mãos no banco, corpo em linha reta e abdômen firme. Desça o peito até o banco e empurre de volta. Pare se incomodar a lombar.',rir:'0–2',fin:1,fin1:1},
+    {h:'triceps_coice',nome:'Circuito: tríceps coice',s:3,r:'40 s',d:'20 s',t:'Carga leve, tronco inclinado com a coluna neutra; cotovelo parado junto ao corpo e só o antebraço estende para trás.',rir:'0–2',fin:1},
+    {h:'triceps_testa',nome:'Circuito: tríceps testa',s:3,r:'40 s',d:'20 s',t:'Deitada no banco, cotovelos parados apontando para cima; só o antebraço desce em direção à testa.',rir:'0–2',fin:1}]},
   gluteos:{nome:'Plano B Glúteos + Core',vol:'16 séries + circuito',dur:'26 min + circuito + 20 min de esteira',tot:56,
     uso:'Substitui a aula de glúteos e abdômen. Treino de cerca de 56 min: 26 min de musculação, circuito final de 8 min e 20 min de esteira. O hip thrust e a prancha usam o mesmo lugar (banco e colchonete). Série descendente na última série do coice. Se a segunda foi muito pesada para glúteos, reduza o hip thrust ou troque por descanso.',
     roteiro:[['0–2 min','1 série leve de aquecimento no hip thrust'],['2–11 min','Biset: hip thrust + prancha (4 voltas; na 4ª, só hip thrust)'],['11–17 min','Leg press de glúteos (pés altos e afastados): 3 séries, descanso de 60 s'],['17–22 min','Coice na polia ou máquina: 3 séries, descanso de 45 s; última com série descendente'],['22–28 min','Abdução na cadeira abdutora: 3 séries, descanso de 60 s'],['28–36 min','Circuito final: agachamento sumô, afundo alternado e ponte unilateral (40 s de trabalho, 20 s de descanso, 3 rodadas)'],['36–56 min','Esteira (20 min): em 2 treinos por semana, intervalada (2 min leve, 5 blocos de 1 min forte + 2 min leve, 1 min para desacelerar); nos demais, esforço moderado']],
@@ -263,13 +262,14 @@ Object.entries({remada_apoiada:'Remada articulada ou apoiada',triceps_polia:'Tr�
   rosca_martelo:'Rosca martelo',abducao:'Abdução de quadril',flexora:'Mesa flexora',rosca_biceps:'Rosca bíceps',dead_bug:'Dead bug',pallof:'Pallof press',
   remada_halter_c:'Circuito: remada com halteres leves',elev_lateral_c:'Circuito: elevação lateral',triceps_frances_c:'Circuito: tríceps francês',
   goblet:'Circuito: agachamento goblet',romeno_c:'Circuito: romeno com halteres leves',hip_thrust_c:'Circuito: hip thrust sem carga',prancha_c:'Circuito: prancha',
-  remada_halter:'Remada curvada com halteres',romeno:'Levantamento romeno com halteres',triceps_coice:'Circuito: tríceps coice',flexao_inclinada:'Circuito: flexão inclinada no banco'
+  remada_halter:'Remada curvada com halteres',romeno:'Levantamento romeno com halteres',triceps_coice:'Circuito: tríceps coice',flexao_inclinada:'Circuito: flexão inclinada no banco',
+  triceps_frances:'Tríceps francês com halter',rosca_biceps_c:'Circuito: rosca direta com halteres'
 }).forEach(([h,n])=>{if(!EXNOME[h])EXNOME[h]=n+' (antigo)'});
 const T={
  1:{titulo:'Tônus Lower',local:'Tônus',foco:'Pernas; seguir a aula. Priorizar execução e amplitude confortável.',cardio:'Sem cardio se fizer a aula. Se trocar pelo Plano B: musculação + 20 min de esteira.',tipo:'aula',fichaB:'lower',ab:'Lower'},
  2:{titulo:'Tônus Upper',local:'Tônus',foco:'Costas, ombros, peito e braços conforme a programação da aula.',cardio:'Sem cardio se fizer a aula. Se trocar pelo Plano B: musculação + 20 min de esteira.',tipo:'aula',fichaB:'upperA',ab:'Upper'},
  3:{titulo:'Tônus Glutes & Abs',local:'Tônus',foco:'Glúteos e core; não acrescentar abdômen se a aula já tiver volume suficiente.',cardio:'Sem cardio se fizer a aula. Se trocar pelo Plano B: musculação + 20 min de esteira.',tipo:'aula',fichaB:'gluteos',ab:'Glutes'},
- 4:{titulo:'Academia Upper Ultimate',local:'Academia',foco:'Sessão específica com ênfase em costas, deltoides e braços.',cardio:'20 min de esteira inclinada depois da musculação, esforço moderado (5–6 de 10), sem se apoiar nas barras. Treino completo: cerca de 58 min.',tipo:'academia',ficha:'ultimate',ab:'Ultimate',cardioMeta:true},
+ 4:{titulo:'Academia Upper Ultimate',local:'Academia',foco:'Sessão específica com ênfase em costas e braços.',cardio:'20 min de esteira inclinada depois da musculação, esforço moderado (5–6 de 10), sem se apoiar nas barras. Treino completo: cerca de 59 min.',tipo:'academia',ficha:'ultimate',ab:'Ultimate',cardioMeta:true},
  5:{titulo:'Recuperação',local:'Descanso',foco:'Descanso. Mobilidade leve, se quiser.',cardio:'Sem cardio hoje.',tipo:'descanso',ab:'Descanso'},
  6:{titulo:'Descanso / Full body opcional',local:'Opcional',foco:'Full body Tônus só se substituir uma sessão perdida ou se a semana estiver leve e você recuperada. Não é treino extra obrigatório.',cardio:'Sem cardio hoje.',tipo:'opcional',ab:'Livre'},
  0:{titulo:'Descanso',local:'Descanso',foco:'Recuperação; sem treino obrigatório. Full body aqui só como reposição ocasional (evite sábado e domingo como rotina).',cardio:'Sem cardio hoje.',tipo:'opcional',ab:'Livre'}
@@ -464,7 +464,7 @@ function safeRender(){
 }
 document.addEventListener('focusout',()=>setTimeout(()=>{if(needRender){needRender=false;safeRender()}},50));
 
-const APP_VERSION='2026-12-01.1'; // manter igual a VERSION no sw.js
+const APP_VERSION='2026-12-05.1'; // manter igual a VERSION no sw.js
 const SEED={'2026-11-13':{atualizado:'2026-11-15T12:55:36.619Z',energia:3,modo:'descanso'},
  '2026-11-14':{atualizado:'2026-11-15T12:55:23.094Z',cardio:{feito:true,min:30},energia:4,modo:'leve'},
  '2026-11-15':{atualizado:'2026-11-15T13:33:25.784Z',energia:4}};
@@ -602,6 +602,10 @@ const AN={
   st:'R(40,90,78,6)L(50,96,50,128,3)L(108,96,108,128,3)',
   dyn:[{t:'db',at:'W1',o:'h'}],
   k:[{H:[44,82],S:[58,86],P:[90,88],K1:[116,92],F1:[118,127],E1:[52,104],W1:[58,88]},{E1:[59,67],W1:[60,50]}]},
+ supino_inc:{v:'lado',cap:'Visão lateral, com halteres e banco inclinado a cerca de 30 graus. Desça até a altura do peito e empurre para cima, sem arquear a lombar.',q:'supino inclinado com halteres execução correta',
+  st:'L(54,72,86,104,7)L(78,104,106,104,6)L(92,104,92,128,3)L(64,82,50,128,3)',
+  dyn:[{t:'db',at:'W1',o:'h'}],
+  k:[{H:[55,65],S:[66,74],P:[90,98],K1:[115,93],F1:[118,127],E1:[61,92],W1:[70,77]},{E1:[68,56],W1:[70,39]}]},
  rosca_biceps:{v:'lado',face:1,cap:'Visão lateral. Palmas para cima, cotovelos parados, sem impulso.',q:'rosca bíceps halteres execução correta',
   dyn:[{t:'db',at:'W1',o:'face'}],
   k:[{H:[102,28],S:[100,41],P:[98,73],K1:[100,100],F1:[98,127],E1:[101,60],W1:[103,77]},{W1:[117,64]},{W1:[110,46]}]},
@@ -766,7 +770,7 @@ window.addEventListener('pagehide',ctAutoPause);
 /* ================= GASTO CALÓRICO ESTIMADO ================= */
 // MET [baixo, médio, alto] (Compêndio de Atividades Físicas, valores arredondados e ajustados ao ritmo dos treinos)
 const KC={musc:[3.5,5,6],circ:[5,6,8],est:[4.5,5.5,7],tonus:[3.5,5,6],vel:[6,7.5,9]};
-const MUSC_MIN={ultimate:30,lower:29,upperA:31,gluteos:26};
+const MUSC_MIN={ultimate:31,lower:29,upperA:27,gluteos:26};
 function kgAtual(){const ps=pesos();return ps.length?ps[ps.length-1][1]:null} // app: sem peso fixo no código público
 function kcalDia(k){
   const a=act(k);if(!a||a.m==='descanso')return null;
