@@ -329,6 +329,7 @@ function plano(k){
   return{tipo:'dia',inicio:k===START,revisao:parse(k).getDate()===1&&k>START};
 }
 const SUBN={tonus:{lower:'Lower',upper:'Upper',gluteos:'Glutes & Abs',full:'Full body'},academia:{ultimate:'Upper Ultimate',lower:'Plano B Lower',upperA:'Plano B Upper A',gluteos:'Plano B Glúteos + Core'}};
+const PSUB={lower:'Inferiores',upper:'Superiores',full:'Corpo todo'},PINT={leve:'Leve',moderada:'Moderada',pesada:'Pesada'};
 const MODOS=[['academia','Academia','Musculação + 20 min de esteira'],['tonus','Aula na Tônus','Sem esteira no dia'],['pilates','Pilates','Aula ou sessão, cerca de 50 min'],['velocity','Velocity','Cardio intenso; substitui a esteira'],['esteira','Só esteira','Academia do prédio, 30 a 40 min'],['descanso','Descanso','Dia livre, sem treino']];
 const SLOTS=[['ultimate','Upper Ultimate (academia)'],['lower','Pernas'],['gluteos','Glúteos + core'],['upper2','Upper extra']];
 const SLOT_ACAD={ultimate:'ultimate',lower:'lower',gluteos:'gluteos',upper2:'upperA'},SLOT_TON={ultimate:'upper',lower:'lower',gluteos:'gluteos',upper2:'upper'};
@@ -338,14 +339,15 @@ function act(k){const d=D[k];if(!d||!d.modo)return null;const w=parse(k).getDay(
   else if(m==='academia')sb=sb||'ultimate';
   else if(m==='fullbody'){m='tonus';sb='full'}
   else if(m==='tonus')sb=sb||WD_T[w]||'full';
+  else if(m==='pilates')sb=sb||'full';
   else if(m==='leve')m=(d.cardio&&d.cardio.feito)?'esteira':'descanso';
   else if(m==='pulado')m='descanso';
-  return{m,s:sb};}
-const FORCA=a=>!!a&&(a.m==='academia'||a.m==='tonus');
+  return{m,s:sb,i:d.pint||'moderada'};}
+const FORCA=a=>!!a&&(a.m==='academia'||a.m==='tonus'||(a.m==='pilates'&&a.i==='pesada'));
 const PIL=a=>!!a&&a.m==='pilates';
 function GRP(a){if(!a)return null;if(a.m==='velocity')return'vel';if(!FORCA(a))return null;if(a.s==='lower'||a.s==='gluteos')return'inf';if(a.s==='full')return'full';return'sup'}
 function cardioDay(k){const a=act(k),d=D[k]||{};return(!!a&&(a.m==='velocity'||a.m==='esteira'))||!!(d.cardio&&d.cardio.feito)}
-function actLabel(a){if(!a)return'';if(a.m==='academia')return SUBN.academia[a.s]+' + esteira';if(a.m==='tonus')return'Tônus '+SUBN.tonus[a.s];return{velocity:'Velocity',pilates:'Pilates',esteira:'Só esteira',descanso:'Descanso'}[a.m]}
+function actLabel(a){if(!a)return'';if(a.m==='pilates')return'Pilates '+PSUB[a.s||'full'].toLowerCase();if(a.m==='academia')return SUBN.academia[a.s]+' + esteira';if(a.m==='tonus')return'Tônus '+SUBN.tonus[a.s];return{velocity:'Velocity',pilates:'Pilates',esteira:'Só esteira',descanso:'Descanso'}[a.m]}
 function weekInfo(mon){
   const t=todayK(),sl={};let kcal=0,forca=0,cardio=0,cmin=0,rest=0,vel=0,pil=0,ref=0,ag=[],en=[],supSeq=false,infSeq=false,prevG=null;
   for(let i=0;i<7;i++){const k=addDays(mon,i);if(k<START||k>WED){prevG=null;continue}
@@ -466,7 +468,7 @@ function safeRender(){
 }
 document.addEventListener('focusout',()=>setTimeout(()=>{if(needRender){needRender=false;safeRender()}},50));
 
-const APP_VERSION='2026-12-09.1'; // manter igual a VERSION no sw.js
+const APP_VERSION='2026-12-09.2'; // manter igual a VERSION no sw.js
 const SEED={'2026-11-13':{atualizado:'2026-11-15T12:55:36.619Z',energia:3,modo:'descanso'},
  '2026-11-14':{atualizado:'2026-11-15T12:55:23.094Z',cardio:{feito:true,min:30},energia:4,modo:'leve'},
  '2026-11-15':{atualizado:'2026-11-15T13:33:25.784Z',energia:4}};
@@ -771,7 +773,7 @@ window.addEventListener('pagehide',ctAutoPause);
 
 /* ================= GASTO CALÓRICO ESTIMADO ================= */
 // MET [baixo, médio, alto] (Compêndio de Atividades Físicas, valores arredondados e ajustados ao ritmo dos treinos)
-const KC={musc:[3.5,5,6],circ:[5,6,8],est:[4.5,5.5,7],tonus:[3.5,5,6],pil:[2.5,3,4],vel:[6,7.5,9]};
+const KC={musc:[3.5,5,6],circ:[5,6,8],est:[4.5,5.5,7],tonus:[3.5,5,6],pilL:[2,2.5,3],pilM:[2.5,3,4],pilP:[3.5,4.5,6],vel:[6,7.5,9]};
 const MUSC_MIN={ultimate:31,lower:29,upperA:27,gluteos:26};
 function kgAtual(){const ps=pesos();return ps.length?ps[ps.length-1][1]:null} // app: sem peso fixo no código público
 function kcalDia(k){
@@ -782,7 +784,7 @@ function kcalDia(k){
   if(a.m==='academia'){add('Musculação',MUSC_MIN[a.s]||30,KC.musc);add('Circuito final',8,KC.circ);add('Esteira',(c&&c.feito&&+c.min)||20,KC.est)}
   else if(a.m==='tonus')add('Aula na Tônus',50,KC.tonus);
   else if(a.m==='velocity')add('Velocity',45,KC.vel);
-  else if(a.m==='pilates'){add('Pilates',50,KC.pil);if(c&&c.feito)add('Esteira',+c.min||35,KC.est)}
+  else if(a.m==='pilates'){add('Pilates',+d.pmin||50,{leve:KC.pilL,moderada:KC.pilM,pesada:KC.pilP}[a.i]||KC.pilM);if(c&&c.feito)add('Esteira',+c.min||35,KC.est)}
   else if(a.m==='esteira')add('Esteira',(c&&c.feito&&+c.min)||35,KC.est);
   if(!parts.length)return null;
   const t=[0,1,2].map(i=>parts.reduce((x,p)=>x+p.v[i],0));
@@ -793,7 +795,7 @@ function kcalHTML(kc){
   return`<div class="card"><div class="lbl">Gasto calórico estimado</div>
   <div class="row between" style="align-items:flex-end"><div><span style="font-family:Fraunces,serif;font-size:34px;font-weight:600">≈ ${r(kc.mid)}</span> <span class="sm mut">kcal</span></div><span class="sm mut">faixa ${r(kc.lo)} a ${r(kc.hi)}</span></div>
   ${kc.parts.map(p=>`<div class="row between sm" style="margin-top:6px"><span>${p.nome} · ${p.min} min</span><span class="mut">≈ ${r(p.v[1])} kcal</span></div>`).join('')}
-  <p class="xs mut" style="margin:10px 0 0">Calorias extras, além do que você gastaria em repouso no mesmo tempo. O cálculo usa seu peso mais recente (${fmtN(kc.kg)} kg) e valores de MET do Compêndio de Atividades Físicas. Na Tônus, no Pilates e no Velocity, a duração é assumida (50, 50 e 45 min). Um erro de 25% ou mais é normal. Não compense com comida; qualquer ajuste do plano é com a Bruna.</p></div>`;
+  <p class="xs mut" style="margin:10px 0 0">Calorias extras, além do que você gastaria em repouso no mesmo tempo. O cálculo usa seu peso mais recente (${fmtN(kc.kg)} kg) e valores de MET do Compêndio de Atividades Físicas. No Pilates, informe os minutos da aula; na Tônus e no Velocity, a duração é assumida (50 e 45 min). Um erro de 25% ou mais é normal. Não compense com comida; qualquer ajuste do plano é com a Bruna.</p></div>`;
 }
 
 /* ================= TIMER DO CIRCUITO ================= */
@@ -939,7 +941,7 @@ function vHoje(){
   if(a&&(a.m==='tonus'||a.m==='academia'))h+=`<div class="lbl" style="margin-top:14px">${a.m==='tonus'?'Qual aula?':'Qual ficha?'}</div><div class="chips">${Object.entries(SUBN[a.m]).map(([x,l])=>`<button class="chip ${a.s===x?'on':''}" data-act="sub" data-v="${x}">${l}</button>`).join('')}</div>`;
   if(a&&a.m==='tonus')h+=`<div class="note acc sm">Dia de Tônus: sem esteira. Siga a aula e anote nas observações a carga dos exercícios principais, se quiser acompanhar.</div>`;
   if(a&&a.m==='velocity')h+=`<div class="note acc sm">Velocity já é o cardio do dia: sem esteira. Evite pernas ou glúteos amanhã; prefira superiores, esteira leve ou descanso.</div>`;
-  if(PIL(a))h+=`<div class="note acc sm">Pilates conta como dia ativo, mas não substitui a musculação da semana. Se quiser, some a esteira no card abaixo (opcional).</div>`;
+  if(PIL(a))h+=`<div class="lbl" style="margin-top:14px">Foco da aula</div><div class="chips">${Object.entries(PSUB).map(([x,l])=>`<button class="chip ${a.s===x?'on':''}" data-act="pfoco" data-v="${x}">${l}</button>`).join('')}</div><div class="lbl" style="margin-top:14px">Intensidade</div><div class="chips">${Object.entries(PINT).map(([x,l])=>`<button class="chip ${a.i===x?'on':''}" data-act="pint" data-v="${x}">${l}</button>`).join('')}</div><div class="row" style="margin-top:12px"><input data-in="pmin" inputmode="numeric" placeholder="50" value="${d.pmin??''}" style="width:90px;text-align:center"><span class="sm mut">minutos de aula</span></div><div class="note acc sm">${a.i==='pesada'?'Aula pesada, com resistência: conta como treino de força ('+PSUB[a.s].toLowerCase()+') na semana.':'Aula leve ou moderada: conta como dia ativo, sem entrar na meta de força. Se foi pesada, marque Pesada.'} Se quiser, some a esteira no card abaixo (opcional).</div>`;
   if(a&&a.m==='descanso')h+=`<div class="note ok sm">Descanso também faz parte do plano. Pelo menos um por semana.</div>`;
   h+=`</div>`;
   if(a&&a.m==='academia')h+=fichaHTML(a.s,k);
@@ -989,8 +991,8 @@ function fichaHTML(fid,k){
 function stPill(k){
   const a=act(k),t=todayK();
   if(!a){if(cardioDay(k))return`<span class="st cardio">Cardio ✓</span>`;return k>t?`<span class="st fut">–</span>`:k===t?`<span class="st pend">Marcar</span>`:`<span class="st descanso">Sem registro</span>`}
+  if(PIL(a))return FORCA(a)?`<span class="st feito">Pilates · força ✓</span>`:`<span class="st cardio">Pilates ✓</span>`;
   if(FORCA(a))return`<span class="st feito">Força ✓</span>`;
-  if(PIL(a))return`<span class="st cardio">Pilates ✓</span>`;
   if(a.m==='descanso')return`<span class="st descanso">Descanso</span>`;
   return`<span class="st cardio">Cardio ✓</span>`;
 }
@@ -1140,7 +1142,7 @@ function vGuia(){
   <li><b>Gasto calórico:</b> a tela Hoje mostra uma estimativa por treino (calorias extras, além do repouso), com faixa de erro. Ela usa seu peso mais recente registrado em Medidas e serve de referência, não de meta para comer de volta.</li>
   <li><b>Dias de academia:</b> 26 a 31 min de musculação + circuito final de 8 min + 20 min de esteira (≈1 hora).</li>
   <li><b>Dias de Tônus:</b> sem esteira.</li>
-  <li><b>Pilates:</b> conta como dia ativo, mas não substitui a musculação da semana. Você pode somar a esteira, se quiser. O gasto calórico usa 50 min e 3,0 MET (Compêndio de 2011).</li>
+  <li><b>Pilates:</b> informe o foco (inferiores, superiores ou corpo todo), a intensidade e os minutos. Aula pesada, com resistência, conta como treino de força na semana; leve ou moderada conta como dia ativo. O gasto calórico usa 2,5 MET para leve, 3,0 para moderada (Compêndio de 2011) e 4,5 para pesada. Os valores de leve e pesada são estimativas nossas.</li>
   <li><b>Velocity:</b> já é o cardio do dia, sem esteira. Evite pernas ou glúteos no dia seguinte.</li>
   <li><b>Dias sem treino:</b> 30 a 40 min de esteira na academia do prédio, esforço moderado.</li>
   <li><b>Descanso:</b> pelo menos 1 dia por semana totalmente livre.</li>
@@ -1172,9 +1174,11 @@ document.getElementById('app').addEventListener('click',e=>{
   if(a==='open'){cur=v;view='hoje';render();window.scrollTo(0,0);return}
   if(a==='goresumo'){view='prog';resumoM=defaultResumoMonth();resumoTxt=buildResumo(resumoM);render();setTimeout(()=>{const r=document.getElementById('resumo');r&&r.scrollIntoView({behavior:'smooth'})},50);return}
   const d=D[k]=D[k]||{};
-  if(a==='modo'){const cu=act(k);if(cu&&cu.m===v){delete d.modo;delete d.sub}else{d.modo=v;delete d.sub;
+  if(a==='modo'){const cu=act(k);if(cu&&cu.m===v){delete d.modo;delete d.sub;delete d.pint;delete d.pmin}else{d.modo=v;delete d.sub;delete d.pint;delete d.pmin;
       if(v==='academia'||v==='tonus'){const sg=sugestao(k);d.sub=sg.s?(v==='academia'?SLOT_ACAD[sg.s]:SLOT_TON[sg.s]):(v==='academia'?'ultimate':'full')}}
     touch(k);render();return}
+  if(a==='pfoco'){d.modo='pilates';d.sub=v;touch(k);render();return}
+  if(a==='pint'){d.modo='pilates';d.pint=v;touch(k);render();return}
   if(a==='sub'){d.sub=v;if(!d.modo||(d.modo!=='academia'&&d.modo!=='tonus'))d.modo=act(k)?act(k).m:'academia';touch(k);render();return}
   if(a==='cardio'){d.cardio=d.cardio||{};d.cardio.feito=!d.cardio.feito;if(!d.cardio.feito)delete d.cardio;touch(k);render();return}
   if(a==='energia'){d.energia=d.energia===+v?null:+v;if(!d.energia)delete d.energia;touch(k);render();return}
@@ -1205,6 +1209,7 @@ document.getElementById('app').addEventListener('input',e=>{
   if(f==='resm')return;
   const d=D[k]=D[k]||{};
   if(f==='nota'){d.nota=el.value;if(!d.nota)delete d.nota;touch(k);return}
+  if(f==='pmin'){const n=num(el.value);if(n==null)delete d.pmin;else d.pmin=Math.round(n);touch(k);return}
   if(f==='cmin'){d.cardio=d.cardio||{feito:true};const n=num(el.value);if(n==null)delete d.cardio.min;else d.cardio.min=Math.round(n);touch(k);return}
   if(f==='kg'||f==='reps'){const h=el.dataset.h,i=+el.dataset.i;d.series=d.series||{};const arr=d.series[h]=d.series[h]||[];while(arr.length<=i)arr.push({});const r=arr[i]=arr[i]||{};
     let n=num(el.value);if(f==='reps'&&n!=null)n=Math.round(n);if(n==null)delete r[f];else r[f]=n;tidy(d,h);touch(k);return}
