@@ -245,12 +245,12 @@ const FICHAS={
     {h:'triceps_testa',nome:'Circuito: tríceps testa',s:3,r:'40 s',d:'20 s',t:'Deitada no banco, cotovelos parados apontando para cima; só o antebraço desce em direção à testa.',rir:'0–2',fin:1}]},
   gluteos:{nome:'Plano B Glúteos + Core',vol:'16 séries + circuito',dur:'26 min + circuito + 20 min de esteira',tot:56,
     uso:'Substitui a aula de glúteos e abdômen. Treino de cerca de 56 min: 26 min de musculação, circuito final de 8 min e 20 min de esteira. O hip thrust e a prancha usam o mesmo lugar (banco e colchonete). Se a segunda foi muito pesada para glúteos, reduza o hip thrust ou troque por descanso.',
-    roteiro:[['0–2 min','1 série leve de aquecimento no hip thrust'],['2–11 min','Biset: hip thrust + prancha (4 voltas; na 4ª, só hip thrust)'],['11–17 min','Leg press de glúteos (pés altos e afastados): 3 séries, descanso de 60 s'],['17–22 min','Agachamento no Smith, pés à frente: 3 séries, descanso de 60 s'],['22–28 min','Abdução na cadeira abdutora: 3 séries, descanso de 60 s'],['28–36 min','Circuito final: agachamento sumô, afundo alternado e ponte unilateral (40 s de trabalho, 20 s de descanso, 3 rodadas)'],['36–56 min','Esteira (20 min): em 2 treinos por semana, intervalada (2 min leve, 5 blocos de 1 min forte + 2 min leve, 1 min para desacelerar); nos demais, esforço moderado']],
+    roteiro:[['0–2 min','1 série leve de aquecimento no hip thrust'],['2–11 min','Biset: hip thrust + prancha (4 voltas; na 4ª, só hip thrust)'],['11–17 min','Leg press de glúteos (pés altos e afastados): 3 séries, descanso de 60 s'],['17–22 min','Cadeira extensora: 3 séries, descanso de 45 s'],['22–28 min','Abdução na cadeira abdutora: 3 séries, descanso de 60 s'],['28–36 min','Circuito final: agachamento sumô, afundo alternado e ponte unilateral (40 s de trabalho, 20 s de descanso, 3 rodadas)'],['36–56 min','Esteira (20 min): em 2 treinos por semana, intervalada (2 min leve, 5 blocos de 1 min forte + 2 min leve, 1 min para desacelerar); nos demais, esforço moderado']],
     ex:[
     {h:'hip_thrust',nome:'Hip thrust',s:4,r:'8–12',d:'0 s (siga para a prancha)',t:'Pausa breve no topo, sem hiperextender a lombar. Antes, faça 1 série leve de aquecimento. Na 4ª volta, faça só o hip thrust.',rir:'1–2',bi:'A',bi1:1},
     {h:'prancha',nome:'Prancha',s:3,r:'30–40 s',d:'75 s após o par',t:'Antebraços no chão, corpo em linha reta, abdômen firme e respiração contínua. Pare quando a lombar ceder.',rir:'2–3',nokg:true,bi:'A'},
     {h:'leg_press_gl',nome:'Leg press de glúteos (pés altos e afastados)',s:3,r:'10–12',d:'60 s',t:'Pés altos e afastados na plataforma para focar nos glúteos; descida de 3 segundos e amplitude confortável.',rir:'1–2'},
-    {h:'smith_agacha',nome:'Agachamento no Smith (pés à frente)',s:3,r:'8–12',d:'60 s',t:'Pés um pouco à frente da barra, na largura dos ombros. Desça sentando até as coxas ficarem paralelas ao chão, com o tronco firme, abdômen contraído e sem arredondar a lombar. Pare 1 a 2 repetições antes da falha e, se a lombar incomodar, reduza a carga.',rir:'1–2'},
+    {h:'extensora',nome:'Cadeira extensora',s:3,r:'12–15',d:'45 s',t:'Costas apoiadas no encosto, sem carga na coluna. Estenda os joelhos, pause 1 s no topo e desça em 3 segundos, sem impulso.',rir:'1–2'},
     {h:'abducao',nome:'Abdução de quadril na cadeira abdutora',s:3,r:'12–15',d:'60 s',t:'Costas apoiadas no encosto, tronco levemente inclinado à frente para focar o glúteo. Abra contra as almofadas, pause 1 s e volte devagar.',rir:'1–2'},
     {h:'sumo',nome:'Circuito: agachamento sumô com halter',s:3,r:'40 s',d:'20 s',t:'Pés bem abertos, pontas para fora, halter junto ao peito e descida controlada.',rir:'0–2',fin:1,fin1:1},
     {h:'afundo',nome:'Circuito: afundo alternado com halteres',s:3,r:'40 s',d:'20 s',t:'Passo atrás, tronco reto e joelho da frente alinhado ao pé. Alterne as pernas.',rir:'0–2',fin:1},
@@ -264,7 +264,7 @@ Object.entries({remada_apoiada:'Remada articulada ou apoiada',triceps_polia:'Tr�
   goblet:'Circuito: agachamento goblet',romeno_c:'Circuito: romeno com halteres leves',hip_thrust_c:'Circuito: hip thrust sem carga',prancha_c:'Circuito: prancha',
   remada_halter:'Remada curvada com halteres',romeno:'Levantamento romeno com halteres',triceps_coice:'Circuito: tríceps coice',flexao_inclinada:'Circuito: flexão inclinada no banco',
   triceps_frances:'Tríceps francês com halter',rosca_biceps_c:'Circuito: rosca direta com halteres',
-  coice:'Coice na polia ou máquina'
+  coice:'Coice na polia ou máquina',smith_agacha:'Agachamento no Smith (pés à frente)'
 }).forEach(([h,n])=>{if(!EXNOME[h])EXNOME[h]=n+' (antigo)'});
 const T={
  1:{titulo:'Tônus Lower',local:'Tônus',foco:'Pernas; seguir a aula. Priorizar execução e amplitude confortável.',cardio:'Sem cardio se fizer a aula. Se trocar pelo Plano B: musculação + 20 min de esteira.',tipo:'aula',fichaB:'lower',ab:'Lower'},
@@ -469,7 +469,7 @@ function safeRender(){
 }
 document.addEventListener('focusout',()=>setTimeout(()=>{if(needRender){needRender=false;safeRender()}},50));
 
-const APP_VERSION='2026-12-12.1'; // manter igual a VERSION no sw.js
+const APP_VERSION='2026-12-12.2'; // manter igual a VERSION no sw.js
 const SEED={'2026-11-13':{atualizado:'2026-11-15T12:55:36.619Z',energia:3,modo:'descanso'},
  '2026-11-14':{atualizado:'2026-11-15T12:55:23.094Z',cardio:{feito:true,min:30},energia:4,modo:'leve'},
  '2026-11-15':{atualizado:'2026-11-15T13:33:25.784Z',energia:4}};
