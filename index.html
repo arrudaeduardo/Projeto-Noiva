@@ -244,13 +244,13 @@ const FICHAS={
     {h:'triceps_coice',nome:'Circuito: tríceps coice',s:3,r:'40 s',d:'20 s',t:'Carga leve, tronco inclinado com a coluna neutra; cotovelo parado junto ao corpo e só o antebraço estende para trás.',rir:'0–2',fin:1},
     {h:'triceps_testa',nome:'Circuito: tríceps testa',s:3,r:'40 s',d:'20 s',t:'Deitada no banco, cotovelos parados apontando para cima; só o antebraço desce em direção à testa.',rir:'0–2',fin:1}]},
   gluteos:{nome:'Plano B Glúteos + Core',vol:'16 séries + circuito',dur:'26 min + circuito + 20 min de esteira',tot:56,
-    uso:'Substitui a aula de glúteos e abdômen. Treino de cerca de 56 min: 26 min de musculação, circuito final de 8 min e 20 min de esteira. O hip thrust e a prancha usam o mesmo lugar (banco e colchonete). Série descendente na última série do coice. Se a segunda foi muito pesada para glúteos, reduza o hip thrust ou troque por descanso.',
-    roteiro:[['0–2 min','1 série leve de aquecimento no hip thrust'],['2–11 min','Biset: hip thrust + prancha (4 voltas; na 4ª, só hip thrust)'],['11–17 min','Leg press de glúteos (pés altos e afastados): 3 séries, descanso de 60 s'],['17–22 min','Coice na polia ou máquina: 3 séries, descanso de 45 s; última com série descendente'],['22–28 min','Abdução na cadeira abdutora: 3 séries, descanso de 60 s'],['28–36 min','Circuito final: agachamento sumô, afundo alternado e ponte unilateral (40 s de trabalho, 20 s de descanso, 3 rodadas)'],['36–56 min','Esteira (20 min): em 2 treinos por semana, intervalada (2 min leve, 5 blocos de 1 min forte + 2 min leve, 1 min para desacelerar); nos demais, esforço moderado']],
+    uso:'Substitui a aula de glúteos e abdômen. Treino de cerca de 56 min: 26 min de musculação, circuito final de 8 min e 20 min de esteira. O hip thrust e a prancha usam o mesmo lugar (banco e colchonete). Se a segunda foi muito pesada para glúteos, reduza o hip thrust ou troque por descanso.',
+    roteiro:[['0–2 min','1 série leve de aquecimento no hip thrust'],['2–11 min','Biset: hip thrust + prancha (4 voltas; na 4ª, só hip thrust)'],['11–17 min','Leg press de glúteos (pés altos e afastados): 3 séries, descanso de 60 s'],['17–22 min','Agachamento no Smith, pés à frente: 3 séries, descanso de 60 s'],['22–28 min','Abdução na cadeira abdutora: 3 séries, descanso de 60 s'],['28–36 min','Circuito final: agachamento sumô, afundo alternado e ponte unilateral (40 s de trabalho, 20 s de descanso, 3 rodadas)'],['36–56 min','Esteira (20 min): em 2 treinos por semana, intervalada (2 min leve, 5 blocos de 1 min forte + 2 min leve, 1 min para desacelerar); nos demais, esforço moderado']],
     ex:[
     {h:'hip_thrust',nome:'Hip thrust',s:4,r:'8–12',d:'0 s (siga para a prancha)',t:'Pausa breve no topo, sem hiperextender a lombar. Antes, faça 1 série leve de aquecimento. Na 4ª volta, faça só o hip thrust.',rir:'1–2',bi:'A',bi1:1},
     {h:'prancha',nome:'Prancha',s:3,r:'30–40 s',d:'75 s após o par',t:'Antebraços no chão, corpo em linha reta, abdômen firme e respiração contínua. Pare quando a lombar ceder.',rir:'2–3',nokg:true,bi:'A'},
     {h:'leg_press_gl',nome:'Leg press de glúteos (pés altos e afastados)',s:3,r:'10–12',d:'60 s',t:'Pés altos e afastados na plataforma para focar nos glúteos; descida de 3 segundos e amplitude confortável.',rir:'1–2'},
-    {h:'coice',nome:'Coice na polia ou máquina',s:3,r:'10–15/lado',d:'45 s',t:'Quadril estável; amplitude controlada. Na última série, faça série descendente: retire cerca de 30% da carga e continue até a falência técnica.',rir:'0–2'},
+    {h:'smith_agacha',nome:'Agachamento no Smith (pés à frente)',s:3,r:'8–12',d:'60 s',t:'Pés um pouco à frente da barra, na largura dos ombros. Desça sentando até as coxas ficarem paralelas ao chão, com o tronco firme, abdômen contraído e sem arredondar a lombar. Pare 1 a 2 repetições antes da falha e, se a lombar incomodar, reduza a carga.',rir:'1–2'},
     {h:'abducao',nome:'Abdução de quadril na cadeira abdutora',s:3,r:'12–15',d:'60 s',t:'Costas apoiadas no encosto, tronco levemente inclinado à frente para focar o glúteo. Abra contra as almofadas, pause 1 s e volte devagar.',rir:'1–2'},
     {h:'sumo',nome:'Circuito: agachamento sumô com halter',s:3,r:'40 s',d:'20 s',t:'Pés bem abertos, pontas para fora, halter junto ao peito e descida controlada.',rir:'0–2',fin:1,fin1:1},
     {h:'afundo',nome:'Circuito: afundo alternado com halteres',s:3,r:'40 s',d:'20 s',t:'Passo atrás, tronco reto e joelho da frente alinhado ao pé. Alterne as pernas.',rir:'0–2',fin:1},
@@ -263,7 +263,8 @@ Object.entries({remada_apoiada:'Remada articulada ou apoiada',triceps_polia:'Tr�
   remada_halter_c:'Circuito: remada com halteres leves',elev_lateral_c:'Circuito: elevação lateral',triceps_frances_c:'Circuito: tríceps francês',
   goblet:'Circuito: agachamento goblet',romeno_c:'Circuito: romeno com halteres leves',hip_thrust_c:'Circuito: hip thrust sem carga',prancha_c:'Circuito: prancha',
   remada_halter:'Remada curvada com halteres',romeno:'Levantamento romeno com halteres',triceps_coice:'Circuito: tríceps coice',flexao_inclinada:'Circuito: flexão inclinada no banco',
-  triceps_frances:'Tríceps francês com halter',rosca_biceps_c:'Circuito: rosca direta com halteres'
+  triceps_frances:'Tríceps francês com halter',rosca_biceps_c:'Circuito: rosca direta com halteres',
+  coice:'Coice na polia ou máquina'
 }).forEach(([h,n])=>{if(!EXNOME[h])EXNOME[h]=n+' (antigo)'});
 const T={
  1:{titulo:'Tônus Lower',local:'Tônus',foco:'Pernas; seguir a aula. Priorizar execução e amplitude confortável.',cardio:'Sem cardio se fizer a aula. Se trocar pelo Plano B: musculação + 20 min de esteira.',tipo:'aula',fichaB:'lower',ab:'Lower'},
@@ -468,7 +469,7 @@ function safeRender(){
 }
 document.addEventListener('focusout',()=>setTimeout(()=>{if(needRender){needRender=false;safeRender()}},50));
 
-const APP_VERSION='2026-12-09.2'; // manter igual a VERSION no sw.js
+const APP_VERSION='2026-12-12.1'; // manter igual a VERSION no sw.js
 const SEED={'2026-11-13':{atualizado:'2026-11-15T12:55:36.619Z',energia:3,modo:'descanso'},
  '2026-11-14':{atualizado:'2026-11-15T12:55:23.094Z',cardio:{feito:true,min:30},energia:4,modo:'leve'},
  '2026-11-15':{atualizado:'2026-11-15T13:33:25.784Z',energia:4}};
@@ -629,6 +630,10 @@ const AN={
   k:[{H:[102,28],S:[100,41],P:[98,73],K1:[100,100],F1:[98,127],E1:[104,59],W1:[113,47]},{E1:[118,44],W1:[135,44]}]},
  prancha:{v:'lado',face:1,cap:'Visão lateral. Corpo em linha reta, antebraços no chão e abdômen firme.',q:'prancha abdominal execução correta',
   k:[{H:[144,96],S:[128,102],P:[96,106],K1:[69,112],F1:[43,119],E1:[130,121],W1:[148,121]},{P:[96,104]}]},
+ smith_agacha:{v:'lado',face:1,cap:'Visão lateral. Pés um pouco à frente da barra; desça sentando, com o tronco firme, até as coxas ficarem paralelas ao chão, e suba empurrando o chão.',q:'agachamento smith pés à frente glúteo execução correta',
+  st:'R(87,18,4,110)',
+  dyn:[{t:'db',at:'W1',o:'h'}],
+  k:[{H:[95,28],S:[93,41],P:[94,73],K1:[100,100],F1:[104,127],E1:[96,56],W1:[96,42]},{H:[100,50],S:[93,62],P:[78,92],K1:[108,96],F1:[104,127],E1:[96,77],W1:[96,63]}]},
  goblet:{v:'lado',face:1,cap:'Visão lateral. Halter junto ao peito; agache com o tronco firme e suba rápido.',q:'agachamento goblet execução correta',
   dyn:[{t:'db',at:'W1',o:'perp'}],
   k:[{H:[102,28],S:[100,41],P:[98,73],K1:[100,100],F1:[98,127],E1:[104,58],W1:[110,48]},{H:[97,36],S:[95,50],P:[84,84],K1:[112,98],F1:[98,127],E1:[104,64],W1:[110,54]},{H:[96,52],S:[93,66],P:[78,96],K1:[116,100],F1:[98,127],E1:[102,76],W1:[110,68]}]},
