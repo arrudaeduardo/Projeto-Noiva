@@ -234,10 +234,10 @@ const FICHAS={
     {h:'panturrilha',nome:'Circuito: elevação de panturrilha',s:3,r:'40 s',d:'20 s',t:'Halteres leves nas mãos, suba o mais alto possível e pause 1 s no topo.',rir:'0–2',fin:1}]},
   upperA:{nome:'Plano B Upper A',vol:'15 séries + circuito',dur:'27 min + circuito + 20 min de esteira',tot:55,
     uso:'Substitui a aula Upper. Treino de cerca de 55 min: 27 min de musculação em séries seguidas, circuito final de 8 min e 20 min de esteira. Foco em peito, ombros e tríceps, com descanso curto, descida de 3 segundos nos principais e série descendente na última série da elevação lateral. Máquina ocupada? Pule para o próximo exercício e volte depois. A quinta continua sendo Upper Ultimate, então mantenha esforço controlado.',
-    roteiro:[['0–2 min','1 série leve de aquecimento no supino'],['2–9 min','Supino máquina ou halteres: 4 séries, descanso de 60 s'],['9–16 min','Supino inclinado com halteres: 4 séries, descanso de 60 s'],['16–23 min','Desenvolvimento com halteres sentada: 4 séries, descanso de 60 s'],['23–27 min','Elevação lateral: 3 séries, descanso de 45 s; última com série descendente'],['27–35 min','Circuito final: flexão inclinada, mergulho no banco e tríceps testa (40 s de trabalho, 20 s de descanso, 3 rodadas)'],['35–55 min','Esteira (20 min): em 2 treinos por semana, intervalada (2 min leve, 5 blocos de 1 min forte + 2 min leve, 1 min para desacelerar); nos demais, esforço moderado']],
+    roteiro:[['0–2 min','1 série leve de aquecimento no supino'],['2–9 min','Supino máquina ou halteres: 4 séries, descanso de 60 s'],['9–16 min','Supino declinado na máquina: 4 séries, descanso de 60 s'],['16–23 min','Desenvolvimento com halteres sentada: 4 séries, descanso de 60 s'],['23–27 min','Elevação lateral: 3 séries, descanso de 45 s; última com série descendente'],['27–35 min','Circuito final: flexão inclinada, mergulho no banco e tríceps testa (40 s de trabalho, 20 s de descanso, 3 rodadas)'],['35–55 min','Esteira (20 min): em 2 treinos por semana, intervalada (2 min leve, 5 blocos de 1 min forte + 2 min leve, 1 min para desacelerar); nos demais, esforço moderado']],
     ex:[
     {h:'supino',nome:'Supino máquina ou halteres',s:4,r:'8–12',d:'60 s',t:'Peito e equilíbrio da cintura escapular. Antes, faça 1 série leve de aquecimento.',rir:'1–2'},
-    {h:'supino_inc',nome:'Supino inclinado com halteres',s:4,r:'8–12',d:'60 s',t:'Banco a cerca de 30 graus. Desça os halteres até a altura do peito em 3 segundos e empurre para cima. Costas e glúteos apoiados, sem arquear a lombar.',rir:'1–2'},
+    {h:'supino_dec',nome:'Supino declinado na máquina',s:4,r:'8–12',d:'60 s',t:'Ajuste o assento para as manoplas ficarem na altura do meio do peito. Ombros e costas encostados, pés firmes. Empurre até estender os cotovelos sem travar e volte em 3 segundos, sem arquear a lombar.',rir:'1–2'},
     {h:'desenvolvimento',nome:'Desenvolvimento com halteres sentada',s:4,r:'8–12',d:'60 s',t:'Sentada com as costas no encosto, abdômen firme e sem arquear a lombar; desça com controle em 3 segundos.',rir:'1–2'},
     {h:'elev_lateral',nome:'Elevação lateral',s:3,r:'12–15',d:'45 s',t:'Deltoide lateral, sem balanço. Na última série, faça série descendente: retire cerca de 30% da carga e continue até a falência técnica.',rir:'0–2'},
     {h:'flexao_inclinada',nome:'Circuito: flexão inclinada (mãos no banco)',s:3,r:'40 s',d:'20 s',t:'Mãos no banco, corpo em linha reta e abdômen firme. Desça o peito até o banco e empurre de volta. Pare se incomodar a lombar.',rir:'0–2',fin:1,fin1:1},
@@ -264,7 +264,7 @@ Object.entries({remada_apoiada:'Remada articulada ou apoiada',triceps_polia:'Tr�
   goblet:'Circuito: agachamento goblet',romeno_c:'Circuito: romeno com halteres leves',hip_thrust_c:'Circuito: hip thrust sem carga',prancha_c:'Circuito: prancha',
   remada_halter:'Remada curvada com halteres',romeno:'Levantamento romeno com halteres',triceps_coice:'Circuito: tríceps coice',flexao_inclinada:'Circuito: flexão inclinada no banco',
   triceps_frances:'Tríceps francês com halter',rosca_biceps_c:'Circuito: rosca direta com halteres',
-  coice:'Coice na polia ou máquina',smith_agacha:'Agachamento no Smith (pés à frente)'
+  coice:'Coice na polia ou máquina',smith_agacha:'Agachamento no Smith (pés à frente)',supino_inc:'Supino inclinado com halteres'
 }).forEach(([h,n])=>{if(!EXNOME[h])EXNOME[h]=n+' (antigo)'});
 const T={
  1:{titulo:'Tônus Lower',local:'Tônus',foco:'Pernas; seguir a aula. Priorizar execução e amplitude confortável.',cardio:'Sem cardio se fizer a aula. Se trocar pelo Plano B: musculação + 20 min de esteira.',tipo:'aula',fichaB:'lower',ab:'Lower'},
@@ -469,7 +469,7 @@ function safeRender(){
 }
 document.addEventListener('focusout',()=>setTimeout(()=>{if(needRender){needRender=false;safeRender()}},50));
 
-const APP_VERSION='2026-12-15.1'; // manter igual a VERSION no sw.js
+const APP_VERSION='2026-12-15.2'; // manter igual a VERSION no sw.js
 const SEED={'2026-11-13':{atualizado:'2026-11-15T12:55:36.619Z',energia:3,modo:'descanso'},
  '2026-11-14':{atualizado:'2026-11-15T12:55:23.094Z',cardio:{feito:true,min:30},energia:4,modo:'leve'},
  '2026-11-15':{atualizado:'2026-11-15T13:33:25.784Z',energia:4}};
@@ -607,10 +607,10 @@ const AN={
   st:'R(40,90,78,6)L(50,96,50,128,3)L(108,96,108,128,3)',
   dyn:[{t:'db',at:'W1',o:'h'}],
   k:[{H:[44,82],S:[58,86],P:[90,88],K1:[116,92],F1:[118,127],E1:[52,104],W1:[58,88]},{E1:[59,67],W1:[60,50]}]},
- supino_inc:{v:'lado',cap:'Visão lateral, com halteres e banco inclinado a cerca de 30 graus. Desça até a altura do peito e empurre para cima, sem arquear a lombar.',q:'supino inclinado com halteres execução correta',
-  st:'L(54,72,86,104,7)L(78,104,106,104,6)L(92,104,92,128,3)L(64,82,50,128,3)',
-  dyn:[{t:'db',at:'W1',o:'h'}],
-  k:[{H:[55,65],S:[66,74],P:[90,98],K1:[115,93],F1:[118,127],E1:[61,92],W1:[70,77]},{E1:[68,56],W1:[70,39]}]},
+ supino_dec:{v:'lado',cap:'Visão lateral da máquina de supino declinado. Ombros e costas encostados; empurre as manoplas até estender os cotovelos e volte em 3 segundos.',q:'supino declinado máquina execução correta',
+  st:'L(44,100,96,84,7)L(60,96,60,128,3)L(92,85,92,128,3)L(132,58,132,128,4)',
+  dyn:[{t:'lever',from:[132,58],to:'W1'},{t:'grip',at:'W1'}],
+  k:[{H:[44,89],S:[58,88],P:[90,79],K1:[112,84],F1:[110,110],E1:[52,106],W1:[58,90]},{E1:[61,69],W1:[64,52]}]},
  rosca_biceps:{v:'lado',face:1,cap:'Visão lateral. Palmas para cima, cotovelos parados, sem impulso.',q:'rosca bíceps halteres execução correta',
   dyn:[{t:'db',at:'W1',o:'face'}],
   k:[{H:[102,28],S:[100,41],P:[98,73],K1:[100,100],F1:[98,127],E1:[101,60],W1:[103,77]},{W1:[117,64]},{W1:[110,46]}]},
