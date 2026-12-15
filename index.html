@@ -234,14 +234,14 @@ const FICHAS={
     {h:'panturrilha',nome:'Circuito: elevação de panturrilha',s:3,r:'40 s',d:'20 s',t:'Halteres leves nas mãos, suba o mais alto possível e pause 1 s no topo.',rir:'0–2',fin:1}]},
   upperA:{nome:'Plano B Upper A',vol:'15 séries + circuito',dur:'27 min + circuito + 20 min de esteira',tot:55,
     uso:'Substitui a aula Upper. Treino de cerca de 55 min: 27 min de musculação em séries seguidas, circuito final de 8 min e 20 min de esteira. Foco em peito, ombros e tríceps, com descanso curto, descida de 3 segundos nos principais e série descendente na última série da elevação lateral. Máquina ocupada? Pule para o próximo exercício e volte depois. A quinta continua sendo Upper Ultimate, então mantenha esforço controlado.',
-    roteiro:[['0–2 min','1 série leve de aquecimento no supino'],['2–9 min','Supino máquina ou halteres: 4 séries, descanso de 60 s'],['9–16 min','Supino inclinado com halteres: 4 séries, descanso de 60 s'],['16–23 min','Desenvolvimento com halteres sentada: 4 séries, descanso de 60 s'],['23–27 min','Elevação lateral: 3 séries, descanso de 45 s; última com série descendente'],['27–35 min','Circuito final: flexão inclinada, tríceps coice e tríceps testa (40 s de trabalho, 20 s de descanso, 3 rodadas)'],['35–55 min','Esteira (20 min): em 2 treinos por semana, intervalada (2 min leve, 5 blocos de 1 min forte + 2 min leve, 1 min para desacelerar); nos demais, esforço moderado']],
+    roteiro:[['0–2 min','1 série leve de aquecimento no supino'],['2–9 min','Supino máquina ou halteres: 4 séries, descanso de 60 s'],['9–16 min','Supino inclinado com halteres: 4 séries, descanso de 60 s'],['16–23 min','Desenvolvimento com halteres sentada: 4 séries, descanso de 60 s'],['23–27 min','Elevação lateral: 3 séries, descanso de 45 s; última com série descendente'],['27–35 min','Circuito final: flexão inclinada, mergulho no banco e tríceps testa (40 s de trabalho, 20 s de descanso, 3 rodadas)'],['35–55 min','Esteira (20 min): em 2 treinos por semana, intervalada (2 min leve, 5 blocos de 1 min forte + 2 min leve, 1 min para desacelerar); nos demais, esforço moderado']],
     ex:[
     {h:'supino',nome:'Supino máquina ou halteres',s:4,r:'8–12',d:'60 s',t:'Peito e equilíbrio da cintura escapular. Antes, faça 1 série leve de aquecimento.',rir:'1–2'},
     {h:'supino_inc',nome:'Supino inclinado com halteres',s:4,r:'8–12',d:'60 s',t:'Banco a cerca de 30 graus. Desça os halteres até a altura do peito em 3 segundos e empurre para cima. Costas e glúteos apoiados, sem arquear a lombar.',rir:'1–2'},
     {h:'desenvolvimento',nome:'Desenvolvimento com halteres sentada',s:4,r:'8–12',d:'60 s',t:'Sentada com as costas no encosto, abdômen firme e sem arquear a lombar; desça com controle em 3 segundos.',rir:'1–2'},
     {h:'elev_lateral',nome:'Elevação lateral',s:3,r:'12–15',d:'45 s',t:'Deltoide lateral, sem balanço. Na última série, faça série descendente: retire cerca de 30% da carga e continue até a falência técnica.',rir:'0–2'},
     {h:'flexao_inclinada',nome:'Circuito: flexão inclinada (mãos no banco)',s:3,r:'40 s',d:'20 s',t:'Mãos no banco, corpo em linha reta e abdômen firme. Desça o peito até o banco e empurre de volta. Pare se incomodar a lombar.',rir:'0–2',fin:1,fin1:1},
-    {h:'triceps_coice',nome:'Circuito: tríceps coice',s:3,r:'40 s',d:'20 s',t:'Carga leve, tronco inclinado com a coluna neutra; cotovelo parado junto ao corpo e só o antebraço estende para trás.',rir:'0–2',fin:1},
+    {h:'mergulho_banco',nome:'Circuito: mergulho no banco',s:3,r:'40 s',d:'20 s',t:'Mãos no banco atrás do corpo, joelhos dobrados e pés no chão. Desça até os cotovelos chegarem perto de 90 graus, sem encolher os ombros, e estenda de volta. Se incomodar o ombro, desça menos.',rir:'0–2',fin:1},
     {h:'triceps_testa',nome:'Circuito: tríceps testa',s:3,r:'40 s',d:'20 s',t:'Deitada no banco, cotovelos parados apontando para cima; só o antebraço desce em direção à testa.',rir:'0–2',fin:1}]},
   gluteos:{nome:'Plano B Glúteos + Core',vol:'16 séries + circuito',dur:'26 min + circuito + 20 min de esteira',tot:56,
     uso:'Substitui a aula de glúteos e abdômen. Treino de cerca de 56 min: 26 min de musculação, circuito final de 8 min e 20 min de esteira. O hip thrust e a prancha usam o mesmo lugar (banco e colchonete). Se a segunda foi muito pesada para glúteos, reduza o hip thrust ou troque por descanso.',
@@ -469,7 +469,7 @@ function safeRender(){
 }
 document.addEventListener('focusout',()=>setTimeout(()=>{if(needRender){needRender=false;safeRender()}},50));
 
-const APP_VERSION='2026-12-12.2'; // manter igual a VERSION no sw.js
+const APP_VERSION='2026-12-15.1'; // manter igual a VERSION no sw.js
 const SEED={'2026-11-13':{atualizado:'2026-11-15T12:55:36.619Z',energia:3,modo:'descanso'},
  '2026-11-14':{atualizado:'2026-11-15T12:55:23.094Z',cardio:{feito:true,min:30},energia:4,modo:'leve'},
  '2026-11-15':{atualizado:'2026-11-15T13:33:25.784Z',energia:4}};
@@ -641,9 +641,9 @@ const AN={
   st:'R(70,100,42,5)L(70,100,66,56,7)L(90,105,90,128,3)',
   dyn:[{t:'db',at:'W1',o:'h'}],
   k:[{H:[78,51],S:[76,64],P:[80,96],K1:[107,97],F1:[108,126],E1:[82,78],W1:[84,60]},{E1:[82,62],W1:[80,44]},{E1:[77,48],W1:[77,30]}]},
- triceps_coice:{v:'lado',face:1,cap:'Visão lateral. Tronco inclinado, cotovelo parado junto ao corpo; só o antebraço estende para trás.',q:'tríceps coice com halter execução correta',
-  dyn:[{t:'db',at:'W1',o:'h'}],
-  k:[{H:[118,58],S:[106,60],P:[78,72],K1:[88,100],F1:[90,127],E1:[89,63],W1:[90,80]},{W1:[72,66]}]},
+ mergulho_banco:{v:'lado',face:1,cap:'Visão lateral. Mãos no banco atrás do corpo, joelhos dobrados; desça os cotovelos até cerca de 90 graus e estenda de volta.',q:'mergulho no banco tríceps execução correta',
+  st:'R(36,92,38,5)L(42,97,42,128,3)L(68,97,68,128,3)',
+  k:[{H:[78,53],S:[76,65],P:[82,96],K1:[109,100],F1:[118,127],E1:[72,78],W1:[68,91]},{H:[83,68],S:[82,80],P:[86,111],K1:[112,100],E1:[68,77]}]},
  flexao_inclinada:{v:'lado',face:1,cap:'Visão lateral. Mãos no banco, corpo em linha reta; desça o peito até o banco e empurre de volta.',q:'flexão de braço inclinada banco execução',
   st:'R(116,92,50,36)',
   k:[{H:[122,53.5],S:[113.4,63.2],P:[92,87],K1:[74,107],F1:[56,127],E1:[116,77],W1:[124,91]},{H:[134.9,67],S:[124.5,74.9],P:[99,94.3],K1:[77.5,110.7],E1:[111.7,80.6]}]},
